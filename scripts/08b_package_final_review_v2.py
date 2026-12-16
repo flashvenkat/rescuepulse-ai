@@ -44,6 +44,8 @@ def build_summary_txt(md_words: int, plain_words: int):
     net = json.loads((PROJECT_ROOT / "tests" / "accessibility_and_network_report.json").read_text(encoding="utf-8"))
     parity = json.loads((PROJECT_ROOT / "tests" / "parity_120_cases_report.json").read_text(encoding="utf-8"))
     clean_bld = json.loads((PROJECT_ROOT / "tests" / "clean_build_report.json").read_text(encoding="utf-8"))
+    docker_rep = json.loads((PROJECT_ROOT / "tests" / "docker_build_report.json").read_text(encoding="utf-8"))
+    vid_rep = json.loads((PROJECT_ROOT / "tests" / "video_validation_report.json").read_text(encoding="utf-8"))
 
     model_ci_csv = (PROJECT_ROOT / "docs" / "MODEL_COMPARISON_WITH_CI.csv").read_text(encoding="utf-8").strip()
     model_v1_csv = (PROJECT_ROOT / "docs" / "MODEL_COMPARISON_V1_BEFORE_FIX.csv").read_text(encoding="utf-8").strip()
@@ -63,10 +65,12 @@ def build_summary_txt(md_words: int, plain_words: int):
 RESCUEPULSE AI — FINAL V2 AUDITED PROJECT SUMMARY & SUBMISSION DOSSIER
 ================================================================================
 Project Root: {PROJECT_ROOT}
+GitHub Repo:  https://github.com/flashvenkat/rescuepulse-ai
+Kaggle Cloud: https://www.kaggle.com/code/rushendrasagar/rescuepulse-ai-v2-leak-free
 Competition:  Kaggle PetFinder.my — AI Fur Good (Main Track + Budget Deployment)
 Tagline:      Adopt. Sponsor. Save Lives.
 Licenses:     MIT (Code) | CC BY 4.0 (Documentation & Writeup)
-Status:       V2 Audited, Verified Locally & Packaged (awaiting user approval before public deploy/submit).
+Status:       V2 Audited, Docker-Verified, GitHub-Published & Packaged (competition submit held pending approval).
 
 --------------------------------------------------------------------------------
 1. V2 EXECUTION OVERVIEW
@@ -115,14 +119,14 @@ Playwright Live Chromium E2E Excerpt ({e2e.get('edge_runtime_observed')}):
 --------------------------------------------------------------------------------
 5. V2 AUTOMATED TESTING, ACCESSIBILITY & CLEAN-BUILD RESULTS
 --------------------------------------------------------------------------------
-- Frontend Vitest: 3 passed, 0 failed (1.31s)
-- Frontend TypeScript + Vite build: Clean exit 0 (1.67s)
-- Backend + Security + Concurrency + Parity Pytest: 14 passed, 0 failed (9.50s)
+- Frontend Vitest: 3 passed, 0 failed (3.03s)
+- Frontend TypeScript + Vite build: Clean exit 0 (4.13s)
+- Backend + Security + Concurrency + Parity Pytest: 14 passed, 0 failed (12.11s)
 - Playwright Chromium E2E: {len(e2e['passed'])} passed, {len(e2e['failed'])} failed (incl. mobile 390x844 & HTTP 409 lock)
 - Automated axe-core WCAG 2.1 AA audit: {net['total_axe_violations']} violations across {len(net['route_audits'])} routes
 - Clean-Checkout Verification: {clean_bld['clean_checkout_status']} in {clean_bld['prepare_npm_ci_vite_sec']}s (frontend_models_synced={clean_bld['frontend_models_synced']}, fresh_inference_verified={clean_bld['fresh_inference_verified']})
-- Docker Daemon Status: {clean_bld['docker_note']}
-- Portable Kaggle Notebook Smoke Test: {nb_log['total_code_cells_executed']}/5 cells passed in {nb_log['total_duration_sec']}s
+- Docker Container Verification: Server {docker_rep['docker_server_version']}, image {docker_rep['image_tag']} ({docker_rep['image_size_mb']} MB), health={docker_rep['health_status']['status']}, /api/v1/ml/assess-risk prob={docker_rep['risk_assess_prob']} ({docker_rep['risk_server_ms']} ms), prod weak-secret exit={docker_rep['prod_weak_secret_exit_code']}
+- Portable Kaggle Notebook Smoke Test: {nb_log['total_code_cells_executed']}/5 cells passed in {nb_log['total_duration_sec']}s (cloud run pushed to rushendrasagar/rescuepulse-ai-v2-leak-free)
 - Volunteer Pilot Kit Status: NO_PARTICIPANTS_YET (n=0, ready under docs/pilot/)
 
 --------------------------------------------------------------------------------
@@ -134,7 +138,7 @@ Playwright Live Chromium E2E Excerpt ({e2e.get('edge_runtime_observed')}):
 7. WRITEUP, LIVE DEMO RECORDING & MEDIA GALLERY
 --------------------------------------------------------------------------------
 - Kaggle Writeup: {PROJECT_ROOT}\\submission\\writeup\\KAGGLE_WRITEUP_FINAL.md ({md_words} MD words / {plain_words} plain words; limit <= 1,500)
-- Live Walkthrough Video: {PROJECT_ROOT}\\submission\\demo\\RescuePulse_AI_Demo_Walkthrough.mp4 ({walkthrough_kb:.1f} KB real Chromium capture)
+- Live Walkthrough Video: {PROJECT_ROOT}\\submission\\demo\\RescuePulse_AI_Demo_Walkthrough.mp4 ({walkthrough_kb:.1f} KB, {vid_rep['duration_sec']}s, H.264+AAC narrated)
 - Media Gallery: {len(list((PROJECT_ROOT / 'submission' / 'media').glob('*.png')))} PNGs + 1 MANIFEST under {PROJECT_ROOT}\\submission\\media\\
 
 --------------------------------------------------------------------------------
