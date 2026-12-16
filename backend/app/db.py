@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
-from backend.app.config import APP_ENV, DB_PATH, DEMO_MODE
+from backend.app.config import ALLOW_PUBLIC_DEMO_SHOWCASE, APP_ENV, DB_PATH, DEMO_MODE
 from backend.app.security import hash_password
 
 DB_WRITE_LOCK = threading.Lock()
@@ -191,8 +191,8 @@ CREATE TABLE IF NOT EXISTS audit_logs (
 def init_and_seed(db_path: Optional[str] = None):
     with get_conn(db_path) as conn:
         conn.executescript(SCHEMA_SQL)
-        # Never seed demo accounts with known demo passwords in production or non-demo environments!
-        if not (DEMO_MODE and APP_ENV in ("development", "test", "ci")):
+        # Never seed demo accounts with known demo passwords in production unless explicit showcase flag is enabled alongside fail-closed AUTH_SECRET_KEY!
+        if not (DEMO_MODE and (APP_ENV in ("development", "test", "ci") or ALLOW_PUBLIC_DEMO_SHOWCASE)):
             return
         cnt = conn.execute("SELECT COUNT(*) FROM users").fetchone()[0]
         if cnt > 0:

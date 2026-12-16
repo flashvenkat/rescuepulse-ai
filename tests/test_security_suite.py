@@ -46,15 +46,15 @@ def test_fail_closed_production_secret_and_no_prod_demo_seeding(tmp_path):
     assert len(s1) >= 64 and s1 != s2
 
     prod_db = str(tmp_path / "prod_empty.db")
-    orig_env, orig_demo = db_mod.APP_ENV, db_mod.DEMO_MODE
-    db_mod.APP_ENV, db_mod.DEMO_MODE = "production", False
+    orig_env, orig_demo, orig_show = db_mod.APP_ENV, db_mod.DEMO_MODE, db_mod.ALLOW_PUBLIC_DEMO_SHOWCASE
+    db_mod.APP_ENV, db_mod.DEMO_MODE, db_mod.ALLOW_PUBLIC_DEMO_SHOWCASE = "production", True, False
     try:
         db_mod.init_and_seed(prod_db)
         with db_mod.get_conn(prod_db) as conn:
             cnt = conn.execute("SELECT COUNT(*) FROM users").fetchone()[0]
             assert cnt == 0
     finally:
-        db_mod.APP_ENV, db_mod.DEMO_MODE = orig_env, orig_demo
+        db_mod.APP_ENV, db_mod.DEMO_MODE, db_mod.ALLOW_PUBLIC_DEMO_SHOWCASE = orig_env, orig_demo, orig_show
 
 
 def test_concurrent_sponsor_budget_and_double_refund_atomicity(client):

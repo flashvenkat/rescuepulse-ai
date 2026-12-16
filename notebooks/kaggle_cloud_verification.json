@@ -1,0 +1,35 @@
+{
+  "kernel_ref": "rushendrasagar/rescuepulse-ai-v2-leak-free",
+  "kernel_url": "https://www.kaggle.com/code/rushendrasagar/rescuepulse-ai-v2-leak-free",
+  "status": "KernelWorkerStatus.COMPLETE",
+  "runtime_sec": 1457.37,
+  "traceback_or_error_count": 0,
+  "output_files_downloaded": [
+    "rescuepulse-ai-v2-leak-free.log",
+    "catboost_info\\catboost_training.json",
+    "catboost_info\\learn_error.tsv",
+    "catboost_info\\time_left.tsv",
+    "catboost_info\\learn\\events.out.tfevents"
+  ],
+  "stdout_lines": [
+    "Dataset discovered cleanly at: /kaggle/input/competitions/petfinder-ai-fur-good/petfinder-adoption-prediction",
+    "Versions -> numpy:2.1.3, pandas:2.3.3, sklearn:1.6.1, lgbm:4.6.0, catboost:1.2.10",
+    "Train: (14993, 24) | Test: (3972, 23) | Train/Test RescuerID overlap: 0",
+    "Target AdoptionSpeed distribution (%):",
+    "{0: 2.73, 1: 20.61, 2: 26.93, 3: 21.74, 4: 27.99}",
+    "PrivacyShield redaction sample: Call [REDACTED_PHONE_MY] or [REDACTED_EMAIL]",
+    "Canonical Browser-50 feature matrix shape (identical to web app): (14993, 50)",
+    "Unique Rescuers: 5595 | Connected Groups: 5579",
+    "Logistic Regression (Browser-50)                 | AUC=0.73290 | PR=0.50847 | Brier=0.17393 | ECE=0.01361",
+    "LightGBM Browser-50 (Raw)                        | AUC=0.76216 | PR=0.55071 | Brier=0.16565 | ECE=0.00799",
+    "LightGBM Browser-50 + Nested Isotonic [SELECTED] | AUC=0.76138 | PR=0.54572 | Brier=0.16599 | ECE=0.00675",
+    "LightGBM Multimodal-75 (Leak-Free Fold SVD)      | AUC=0.75687 | PR=0.53726 | Brier=0.16730 | ECE=0.00726",
+    "CatBoost Browser-50 + Nested Isotonic (ONNX)     | AUC=0.76318 | PR=0.54962 | Brier=0.16510 | ECE=0.00938",
+    "Dogs                         | n= 8132 | AUC=0.7702 | ECE=0.0102",
+    "Cats                         | n= 6861 | AUC=0.7481 | ECE=0.0099",
+    "Klang Valley (Selangor+KL)   | n=12559 | AUC=0.7595 | ECE=0.0078",
+    "Other Malaysian States       | n= 2434 | AUC=0.7582 | ECE=0.0279",
+    "Exported Pure-JS LightGBM JSON: 112.6 KB raw | 27.1 KB gzipped (0.00 MB WASM)",
+    "Sample fresh-input calibrated probability: 0.4106"
+  ]
+}

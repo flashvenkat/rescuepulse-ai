@@ -2,7 +2,7 @@
 
 Competition: Kaggle PetFinder.my — AI Fur Good Hackathon (Main Track & Budget Deployment Award)  
 Repository: https://github.com/flashvenkat/rescuepulse-ai (MIT Code / CC BY 4.0 Docs)  Live App: [DEPLOYED_APP_URL_PENDING]  3-Min Demo: [DEMO_VIDEO_URL_PENDING]  
-Kaggle Notebook Verification: https://www.kaggle.com/code/rushendrasagar/rescuepulse-ai-v2-leak-free (private pre-submission check)
+Kaggle Notebook: https://www.kaggle.com/code/rushendrasagar/rescuepulse-ai-v2-leak-free (KernelWorkerStatus.COMPLETE, 0 errors)
 
 ---
 
@@ -48,7 +48,7 @@ Selecting LightGBM Browser-50 (180 trees, 15 leaves, lr=0.04) outperformed V1 (+
 Built on FastAPI + SQLite WAL + React 19 + TypeScript + Tailwind across 15 accessible routes:
 - Virtual Foster Simulation & Impact Ledger: Models Malaysian FPX (ToyyibPay RM1.00 retaining RM24.00 on RM25, Billplz RM1.25) vs Card (3% + RM1.00) strictly with ALLOW_REAL_PAYMENTS=false and SQLite CHECK (is_simulated = 1). Separates Simulated Contributions, Rescuer-Reported Expenses, and Independently Verified Expenses (0 in demo).
 - Production Security Hardening (tests/test_security_suite.py): Fail-closed validate_auth_secret() rejects missing/short/known weak secrets in non-demo/production modes and generates ephemeral CSPRNG dev secrets; production DB init skips .demo seed accounts; DB_WRITE_LOCK + atomic SQL conditions prevent concurrent sponsor pool overspending and double-refund balance races (2/2 legal matches + 1/4 refund verified under concurrent threads); PBKDF2-SHA256 + strict HS256 JWT (alg:none blocked), script-src 'self' CSP, JPEG/PNG magic-byte checks, HTTP 429 rate limit, and PrivacyShield (1.00 F1 on 30 synthetic tests; 0.00% raw phones/emails in historical CSVs) protect all endpoints.
-- Verification Counts: 14/14 Pytest (incl. 120-case parity & concurrency tests), 3/3 Vitest, clean Vite 4.13s build, 12/12 Playwright E2E + mobile 390x844 drawer, 0 axe-core WCAG 2.1 AA violations across all 15 routes, narrated 149.32s (4,686.6 KB, 1280x720 H.264 + AAC) live walkthrough MP4, Docker 29.9.3 Linux container (rescuepulse-ai:v2, 936.81 MB, live /api/v1/ml/assess-risk 8.68 ms & fail-closed prod exit=1), clean-checkout build (11.88s), 5/5 portable notebook cells locally (110.64s), 0 production npm vulnerabilities (3 dev-only Vitest advisories).
+- Verification Counts: 14/14 Pytest (incl. 120-case parity & concurrency tests), 3/3 Vitest, Vite production build clean, 12/12 Playwright E2E + mobile 390x844 drawer, 0 axe-core WCAG 2.1 AA violations across 15 routes, narrated 149.32s (4,686.6 KB, 1280x720 H.264 + AAC) walkthrough MP4, Docker 29.9.3 Linux container (rescuepulse-ai:v2, 936.81 MB, live /api/v1/ml/assess-risk 8.68 ms, fail-closed prod exit=1), clean-checkout build (11.88s), Kaggle Cloud notebook verified (KernelWorkerStatus.COMPLETE in 1,457.37s, LightGBM Browser-50 0.76138 AUC / 0.00675 ECE), 0 prod npm vulnerabilities (3 dev-only Vitest advisories).
 
 ---
 

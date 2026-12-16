@@ -51,6 +51,7 @@ def validate_auth_secret(app_env: str, demo_mode: bool, raw_secret: Optional[str
 
 APP_ENV = os.getenv("APP_ENV", "development").strip().lower()
 DEMO_MODE = os.getenv("DEMO_MODE", "true").lower() == "true"
+ALLOW_PUBLIC_DEMO_SHOWCASE = os.getenv("ALLOW_PUBLIC_DEMO_SHOWCASE", "false").lower() == "true"
 ALLOW_REAL_PAYMENTS = False  # Hard-disabled across competition builds regardless of env vars
 
 AUTH_SECRET_KEY = validate_auth_secret(APP_ENV, DEMO_MODE, os.getenv("AUTH_SECRET_KEY"))
