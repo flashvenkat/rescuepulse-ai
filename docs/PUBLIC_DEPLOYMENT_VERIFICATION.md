@@ -1,35 +1,35 @@
 # Public Deployment Verification Report — RescuePulse AI V3
 
-**GitHub Source:** https://github.com/flashvenkat/rescuepulse-ai (`main` @ `1646f12`)  
-**Live Public HTTPS URL:** `[DEPLOYED_APP_URL_PENDING — Blocked on external PaaS auth/free-tier gate]`  
+**Live Public HTTPS URL:** https://rescuepulse-ai.onrender.com  
+**Hosting Provider:** Render Free Web Service (`$0/month`, Docker Runtime)  
+**Render Service Dashboard:** `https://dashboard.render.com/web/srv-dch5au2vcj2c739v4srg`  
+**Render Blueprint:** `https://dashboard.render.com/blueprint/exs-dch5amdg1s2s73bcusc0` (`deployment/render.yaml`)  
+**GitHub Source:** https://github.com/flashvenkat/rescuepulse-ai (`main`, deployed commit `1d5c831`, deploy `dep-dch5auqvcj2c739v4uk0`, build `1m 49s`)  
 **Verification Date:** 2026-12-16
 
 ---
 
-## 1. Hosting Provider Attempts & Observed Results
-
-### Option 1: Hugging Face Docker Spaces (`mepokemon/rescuepulse-ai`) — **STOPPED (`402 Payment Required`)**
-- Verified CLI login: `hf auth whoami` -> `user=mepokemon`, `canPay=False`, `auth_type=oauth`.
-- Verified hardware catalog: `cpu-basic` (`2 vCPU`, `16 GB RAM`) lists `$0/minute`.
-- Executed `HfApi.create_repo(repo_id="mepokemon/rescuepulse-ai", repo_type="space", space_sdk="docker", space_hardware="cpu-basic", private=False)` via `scripts/10_deploy_hf_space.py`.
-- **Actual API Response:** `HTTP 402 Payment Required` — *"Static Spaces are free for everyone, but hosting Gradio and Docker Spaces on free cpu-basic requires a PRO subscription. Subscribe at https://huggingface.co/pro"*.
-- **Compliance Action:** Stopped immediately; did not subscribe or pay.
-
-### Option 2: Render Free Web Service (`$0/mo`, Docker Runtime) — **BLOCKED (`LOGIN_REQUIRED`)**
-- Created reproducible Blueprint [`deployment/render.yaml`](../deployment/render.yaml) targeting `https://github.com/flashvenkat/rescuepulse-ai` (`branch: main`, `runtime: docker`, `plan: free`, `dockerfilePath: ./deployment/Dockerfile`, `healthCheckPath: /api/v1/health`, `PORT=8000`, `APP_ENV=production`, `DEMO_MODE=true`, `ALLOW_PUBLIC_DEMO_SHOWCASE=true`, `ALLOW_REAL_PAYMENTS=false`, `RESCUEPULSE_DB_PATH=/tmp/rescuepulse_demo.db`, `AUTH_SECRET_KEY: generateValue=true`).
-- Checked `https://dashboard.render.com/` via browser subagent (`final_step_2.png`): redirected to `https://dashboard.render.com/login-next` (**`LOGIN_REQUIRED`**, offers GitHub/Google/SSO/Email sign-in; zero active session).
-- **Documented Render Free Web Service Limits (verified 2026-12-16):** `$0/mo`, `512 MB` RAM, `<1 CPU`, `750` free instance hours/month, `5 GB` outbound bandwidth, **auto-spins down after 15 minutes of inactivity (~30–60s cold-start recovery)**, no persistent disks on free tier (ephemeral `/tmp/rescuepulse_demo.db` cleanly re-seeds showcase demo data on cold start).
+## 1. Hosting Selection Summary
+- **Hugging Face Docker Spaces (`mepokemon/rescuepulse-ai`):** Stopped cleanly after `api.create_repo` returned **`402 Payment Required`** (Docker/Gradio Spaces require HF PRO; no paid upgrade initiated).
+- **Render Free Web Service (`rescuepulse-ai`):** Deployed cleanly on `$0/mo` `Free` tier (`512 MB` RAM, `<1 CPU`, auto-spins down after 15 min idle with ~30–60s cold-start recovery; ephemeral `/tmp/rescuepulse_demo.db` re-seeds showcase demo data on cold start).
 
 ---
 
-## 2. Local Production Container Verification (`tests/docker_build_report.json`)
+## 2. Live HTTPS API & Security Checks (`tests/public_deployment_e2e_report.json`)
 
-While public PaaS login awaits user action, the exact production Docker image (`deployment/Dockerfile`) passed end-to-end verification locally on Docker `29.9.3`:
-- **Image:** `rescuepulse-ai:v2` (`936.81 MB`, multi-stage `node:20-slim` + `python:3.12-slim`, non-root `appuser`).
-- **Port & Showcase Mode (`PORT=7860`, `APP_ENV=production`, `DEMO_MODE=true`, `ALLOW_PUBLIC_DEMO_SHOWCASE=true`, `/tmp/rescuepulse_demo.db`):**
-  - `/api/v1/health`: `{"status": "ok", "demo_mode": true, "allow_real_payments": false, "ml_loaded": true}`
-  - `/api/v1/pets`: `6` showcase animals seeded cleanly
-  - `/models/rescue_risk_browser_lgbm.json`: `114,828` bytes served
-  - `POST /api/v1/ml/assess-risk`: `0.6932` calibrated probability in **`6.992 ms`**
-- **Fail-Closed Prod Secret Check:** `APP_ENV=production` + weak `AUTH_SECRET_KEY=dev-secret` rejected startup cleanly (`exit=1`).
-- **Known Limitations:** Ephemeral `/tmp` SQLite resets on container restart/cold-start; real payments remain hard-disabled (`ALLOW_REAL_PAYMENTS=false`).
+- **`GET https://rescuepulse-ai.onrender.com/api/v1/health`:** HTTP `200` (`378.3 ms`), `{"status": "ok", "app": "RescuePulse AI", "demo_mode": true, "allow_real_payments": false, "ml_loaded": true}`.
+- **Security Headers:** `x-content-type-options: nosniff`, `x-frame-options: DENY`, `Content-Security-Policy` enabled; `AUTH_SECRET_KEY` auto-generated securely via Render Blueprint (`never exposed`).
+- **`GET /api/v1/pets`:** Showcase demo profiles active (`6` core seeded pets + live test campaign items).
+- **`POST /api/v1/ml/assess-risk` Invalid Input (`age_months=-5, species=99`):** Safely rejected with **`HTTP 422`** (never 500).
+
+---
+
+## 3. Live Playwright Chromium E2E Results (`7 / 7 Passed`, `0` Failed)
+
+1. **Landing Page (`/`):** Loaded over HTTPS (`4,533.0 ms`), visible `DEMO MODE ACTIVE` banner, `0` broken images ([live_render_home.png](../screenshots/live_render_home.png)).
+2. **Discovery (`/discover`):** Rendered live showcase animals (`1,077.0 ms`).
+3. **Fresh ML Inference & Parity (`/risk-ai`):** Uploaded `test_dark_blurry_pet.jpg`, Server CPU `33.285 ms` (`0.6659`), Browser Pure-JS `Cold: 170.2 ms · Warm: 0.3 ms` (`0.6659`), **`Server/Browser Delta: 0.0000`** ([live_render_risk_ai.png](../screenshots/live_render_risk_ai.png)).
+4. **Rescuer Campaign Builder + PrivacyShield + PawStudio (`/builder`):** Client Canvas QA, `[REDACTED_PHONE_MY]` redaction, and live campaign publishing verified.
+5. **Simulated Checkout + `409` Guard (`/sponsor/checkout/cmp_tuah?amount=25`):** `RM25` ToyyibPay FPX `simulated_succeeded` + `Duplicate transaction rejected` (`HTTP 409`) verified ([live_render_checkout.png](../screenshots/live_render_checkout.png)).
+6. **All Secondary Routes:** `/supporter`, `/rescuer`, `/sponsor-portal`, `/ledger`, `/transparency`, `/calculator`, `/privacy-security` rendered cleanly (`0` unexpected console errors, `0` failed requests).
+7. **Mobile `390×844` Layout:** Navigation drawer opened cleanly with `0` horizontal overflow ([live_render_mobile.png](../screenshots/live_render_mobile.png)).

@@ -1,0 +1,47 @@
+{
+  "public_url": "https://rescuepulse-ai.onrender.com",
+  "http_checks": {
+    "health": {
+      "status": "ok",
+      "app": "RescuePulse AI",
+      "demo_mode": true,
+      "allow_real_payments": false,
+      "ml_loaded": true
+    },
+    "health_latency_ms": 378.3,
+    "showcase_pets_count": 9,
+    "invalid_input_http_status": 422,
+    "security_headers": {
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "DENY",
+      "content-security-policy-present": true
+    }
+  },
+  "playwright_checks": {
+    "passed": [
+      "Landing page HTTPS load + Demo Mode banner + zero broken images",
+      "Discovery page renders live seeded showcase animals",
+      "Live /risk-ai fresh inference & 0.0000 Server/Browser parity",
+      "Rescuer Campaign Builder + PrivacyShield redaction + PawStudio live",
+      "Simulated FPX checkout + HTTP 409 duplicate replay rejection",
+      "All dashboards, ledger, transparency, calculator & privacy routes rendered",
+      "Mobile 390x844 responsive layout & navigation drawer"
+    ],
+    "failed": [],
+    "unexpected_console_errors": [],
+    "failed_requests": [],
+    "timings_ms": {
+      "/": 4533.0,
+      "/discover": 1077.0,
+      "/risk-ai_infer": 1150.4,
+      "/supporter": 1354.7,
+      "/rescuer": 1409.3,
+      "/sponsor-portal": 1413.4,
+      "/ledger": 1218.8,
+      "/transparency": 1100.2,
+      "/calculator": 796.8,
+      "/privacy-security": 1714.3
+    },
+    "risk_excerpt": "RescueRisk AI \u2014 Fresh-Input Assessment & Edge Parity\n\nRuns both Server LightGBM Browser-50 CPU and Browser Pure-JS LightGBM Tree Runtime on the exact same 50 features (zero SVD zeroing, bit-exact parity).\n\nPet Name\nSpecies\nDog\nCat\nAge (Months)\nBreed Type\nMixed Breed Dog (307)\nDomestic Short Hair Cat (266)\nPoodle (179)\nPersian Cat (285)\nVaccinated\nYes\nNo\nNot Sure\nSterilized\nYes\nNo\nNot Sure\nHealth\nHealthy\nMinor Injury\nSerious Injury\nState\nSelangor\nKuala Lumpur\nPulau Pinang\nJohor\nPerak\nNegeri Sembilan\nMelaka\nKedah\nPahang\nTerengganu\nSabah\nSarawak\nKelantan\nLabuan\nPerlis\nPhoto Count\nOptional Photo File\nProfile Description\nEvaluate Prolonged-Stay Risk\nCALIBRATED PROLONGED-STAY RISK (>100D)\n66.6%\nUncertainty Band: 55.6% \u2013 77.6%\nHigh Priority (67% stay-risk)\nServer Runtime\nLightGBM Browser-50 + Isotonic (CPU)\nLatency: 33.285 ms | Prob: 0.6659\nBrowser Edge Runtime\nPure JS LightGBM Browser-50 + Isotonic\nCold: 170.2 ms \u00b7 Warm: 0.3 ms \u00b7 Prob: 0.6659\nServer/Browser Delta: 0.0000 (112.1 KB JSON (~27.3 KB gzip), 0.00 MB WASM, lazy-loaded only on /risk-ai)\nMissing-Data & Calibration Warnings\nPrimary photo appears underexposed/dark; consider PawStudio brightness boost.\nPrimary photo sharpness is low (Laplacian variance < 100); upload a clearer portrait if available.\nNon-Klang Valley region: historical calibration error is slightly higher (ECE ~0.0254 vs 0.0069).\nContributing Factors (Local Perturbation)\nAge (months)\n+44.6%\nMixed / Breed ID\n+15.2%\nPhoto Count\n+7.0%\nSuggested Profile Improvements\nUpload 3\u20135 bright, front-facing photos showing personality and outdoor/indoor comfort.\nExpand description to 45\u2013100 words covering temperament, litter/leash habits, and rescue background.\nHigh prolonged-stay risk detected: enable a Virtual Foster monthly sponsorship goal (RM25/mo) immediately.\nEstimates prolonged adoption stay (>100 days in historical data) to prioritize supportive Virtual Foster visibility. Uses 50 verified browser/server features (0.7631 OOF ROC-AUC, 0.0054 ECE). Does NOT pr"
+  }
+}
