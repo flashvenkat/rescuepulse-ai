@@ -2,6 +2,7 @@
 
 **Submission Target:** Kaggle PetFinder.my — AI Fur Good Hackathon (Main Track + Budget Deployment Award)  
 **Live App:** https://rescuepulse-ai.onrender.com  
+**3-Min Demo Video:** https://youtu.be/RQVNXcgaTSg  
 **Repository:** https://github.com/flashvenkat/rescuepulse-ai  
 **Code License:** MIT ([LICENSE](LICENSE)) | **Documentation & Research License:** CC BY 4.0
 

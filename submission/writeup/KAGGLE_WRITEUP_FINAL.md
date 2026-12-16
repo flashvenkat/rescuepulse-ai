@@ -1,7 +1,7 @@
 # RescuePulse AI — Adopt. Sponsor. Save Lives.
 
 **Competition:** Kaggle PetFinder.my — AI Fur Good Hackathon (Main Track & Budget Deployment Award)  
-**Repository:** https://github.com/flashvenkat/rescuepulse-ai (MIT Code / CC BY 4.0 Docs) | **Live App:** https://rescuepulse-ai.onrender.com | **3-Min Demo:** `[DEMO_VIDEO_URL_PENDING]`  
+**Repository:** https://github.com/flashvenkat/rescuepulse-ai (MIT Code / CC BY 4.0 Docs) | **Live App:** https://rescuepulse-ai.onrender.com | **3-Min Demo:** https://youtu.be/RQVNXcgaTSg  
 **Kaggle Notebook:** https://www.kaggle.com/code/rushendrasagar/rescuepulse-ai-v2-leak-free (`KernelWorkerStatus.COMPLETE`, `0` errors)
 
 ---

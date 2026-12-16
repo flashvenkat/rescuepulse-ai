@@ -3,7 +3,7 @@
 **Workspace:** `C:\Users\mrush\Downloads\RescuePulse_AI`  
 **Competition:** Kaggle PetFinder.my — AI Fur Good (`https://www.kaggle.com/competitions/petfinder-ai-fur-good`)  
 **Deadline:** February 28, 2027, 11:59 PM UTC  
-**Submission State:** **LIVE ON RENDER FREE + GITHUB + KAGGLE CLOUD VERIFIED — READY FOR YOUTUBE & FINAL SUBMIT APPROVAL** (`No submissions found`)
+**Submission State:** **PUBLIC VIDEO, LIVE APP & GITHUB READY — AWAITING KAGGLE NOTEBOOK PUBLIC TOGGLE & FINAL SUBMIT APPROVAL** (`No submissions found`)
 
 ---
 
@@ -11,28 +11,25 @@
 
 | Task / Workstream | Status | Verified Metrics & Evidence |
 | --- | --- | --- |
-| **Public Live Deployment (`Render Free`)** | **PASSED (`Live`)** | Deployed **`https://rescuepulse-ai.onrender.com`** via Blueprint `deployment/render.yaml` (`$0/mo` Free tier, `1m 49s` build). Verified `7/7` Playwright Chromium workflows (`tests/public_deployment_e2e_report.json`), `HTTP 422` validation, security headers, `0.0000` Server/Browser ML parity (`0.6659`), `HTTP 409` duplicate checkout guard, and `390×844` mobile layout (`0` unexpected console errors, `0` failed requests). |
-| **Public GitHub Repository** | **PASSED** | Live at **`https://github.com/flashvenkat/rescuepulse-ai`** on `main` (`0` secrets, `0` `.db`/`.env`/raw PetFinder datasets/`node_modules`, MIT code + CC BY 4.0 docs). |
-| **Kaggle Cloud Notebook Verification** | **PASSED (Private)** | [`rushendrasagar/rescuepulse-ai-v2-leak-free`](https://www.kaggle.com/code/rushendrasagar/rescuepulse-ai-v2-leak-free) finished **`KernelWorkerStatus.COMPLETE`** in **`1,457.37s`**, `0` errors (`notebooks/kaggle_cloud_verification.json`): **`ROC-AUC = 0.76138`**, `PR-AUC = 0.54572`, `Brier = 0.16599`, **`ECE = 0.00675`** (`lgbm 4.6.0`, Python `3.13`). Local `5x3` benchmark: `ROC-AUC = 0.76308 [0.74869, 0.77686]`, `ECE = 0.00544`. |
-| **Hugging Face Docker Space Attempt** | **FAILED (`402`)** | Verified `hf auth whoami` (`mepokemon`, `canPay: False`) -> `api.create_repo` returned **`402 Payment Required`** (Docker Spaces require HF PRO). Stopped without paying. |
-| **Local Linux Docker Container (`rescuepulse-ai:v2`)** | **PASSED** | Built & verified on Docker `29.9.3` (`936.81 MB`, `PORT=7860`, `/tmp/rescuepulse_demo.db`): `/api/v1/health` OK, `6` showcase pets, `/api/v1/ml/assess-risk` `0.6932` in `6.992 ms`, prod weak secret `exit=1`. |
-| **149.32s Demo Video Verification** | **PENDING APPROVAL** | `submission/demo/RescuePulse_AI_Demo_Walkthrough.mp4` (`149.32s <= 180s`, `4,686.6 KB`, `1280×720 H.264 + AAC`, `mean_volume: -23.5 dB`, `6/6` scene frames visually inspected) + `DEMO_SUBTITLES.srt` + `YOUTUBE_UPLOAD_READY.md` (`Built & Broken` signed in; upload held pending approval). |
-| **Kaggle Writeup & Final ZIP** | **PASSED** | `submission/writeup/KAGGLE_WRITEUP_FINAL.md` (`<= 1,500` words), zero invented pilot results (`n = 0`), `RescuePulse_AI_Final_Submission_Ready.zip` packaged cleanly preserving V1/V2/V3 backups. |
+| **YouTube Public Demo Video (`Built & Broken`)** | **PASSED (`PUBLIC`)** | **`https://youtu.be/RQVNXcgaTSg`** (`https://www.youtube.com/watch?v=RQVNXcgaTSg`). Verified live playback (`2:29` / `149.32s <= 180s`), channel **`Built & Broken`**, toggleable `English (auto-generated)` captions, zero age restriction (`docs/YOUTUBE_VIDEO_FINAL_STATUS.md`). |
+| **Public Live Deployment (`Render Free`)** | **PASSED (`Live`)** | **`https://rescuepulse-ai.onrender.com`** (`$0/mo` Free Docker via `deployment/render.yaml`). Verified signed-out HTTP `200`, `7/7` Playwright workflows (`tests/public_deployment_e2e_report.json`), `0.0000` Server/Browser ML parity, `409` replay lock, `422` invalid input, `390×844` mobile nav. |
+| **Public GitHub Repository** | **PASSED (`Public`)** | **`https://github.com/flashvenkat/rescuepulse-ai`** on `main` (HTTP `200`, `0` secrets, `0` `.db`/`.env`/raw PetFinder datasets/`node_modules`). |
+| **Kaggle Cloud Notebook Verification** | **PASSED (Run) / BLOCKED (Public Toggle)** | [`rushendrasagar/rescuepulse-ai-v2-leak-free`](https://www.kaggle.com/code/rushendrasagar/rescuepulse-ai-v2-leak-free) finished **`KernelWorkerStatus.COMPLETE`** in **`1,457.37s`**, `0` errors (`ROC-AUC 0.76138`, `PR-AUC 0.54572`, `Brier 0.16599`, `ECE 0.00675`), **currently Private** (`404` when signed out; Kaggle browser session logged out). |
+| **Kaggle Writeup & Final ZIP** | **PASSED** | `submission/writeup/KAGGLE_WRITEUP_FINAL.md` (`<= 1,500` words) updated with `https://youtu.be/RQVNXcgaTSg`, `https://rescuepulse-ai.onrender.com`, and `https://github.com/flashvenkat/rescuepulse-ai`; V1/V2/V3 backups preserved untouched. |
 
 ---
 
 ## 2. Verified URLs
 
-- **Live Public Application:** https://rescuepulse-ai.onrender.com
-- **GitHub Repository:** https://github.com/flashvenkat/rescuepulse-ai
-- **Kaggle Verified Notebook (Private until approved):** https://www.kaggle.com/code/rushendrasagar/rescuepulse-ai-v2-leak-free
+- **YouTube Public Demo (`Built & Broken`):** https://youtu.be/RQVNXcgaTSg
+- **Live Public Application (`Render Free`):** https://rescuepulse-ai.onrender.com
+- **Public GitHub Repository:** https://github.com/flashvenkat/rescuepulse-ai
+- **Kaggle Verified Notebook (`Private` until toggled Public):** https://www.kaggle.com/code/rushendrasagar/rescuepulse-ai-v2-leak-free
 - **Competition Writeups Portal:** https://www.kaggle.com/competitions/petfinder-ai-fur-good/projects
-- **YouTube Walkthrough URL:** `[DEMO_VIDEO_URL_PENDING — Channel Built & Broken signed in; awaiting your approval]`
 
 ---
 
-## 3. Exact Final Submission Steps
+## 3. Remaining Steps Before Competition Submission
 
-1. Approve uploading `submission/demo/RescuePulse_AI_Demo_Walkthrough.mp4` (`149.32s`) to **Built & Broken** (`Unlisted` or `Public`) and insert the returned YouTube URL into `submission/writeup/KAGGLE_WRITEUP_FINAL.md`.
-2. Open `https://www.kaggle.com/code/rushendrasagar/rescuepulse-ai-v2-leak-free` and set **Share -> Public**.
-3. Attach the 22 gallery assets + public Kaggle Notebook + GitHub URL + `https://rescuepulse-ai.onrender.com` + YouTube URL on `https://www.kaggle.com/competitions/petfinder-ai-fur-good/projects` and submit before **February 28, 2027, 11:59 PM UTC**.
+1. Sign in at `https://www.kaggle.com/` as `rushendrasagar`, open `https://www.kaggle.com/code/rushendrasagar/rescuepulse-ai-v2-leak-free`, and click **Share -> Public -> Save** (preserving Version 1 executed outputs).
+2. Open `https://www.kaggle.com/competitions/petfinder-ai-fur-good/projects`, attach the 22 PNGs in `submission/media/`, the public Kaggle Notebook, `https://rescuepulse-ai.onrender.com`, `https://github.com/flashvenkat/rescuepulse-ai`, and `https://youtu.be/RQVNXcgaTSg`, verify `<= 1,500` words, and submit before **February 28, 2027, 11:59 PM UTC**.
