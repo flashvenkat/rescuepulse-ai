@@ -10,9 +10,9 @@
     "allow_real_payments": false,
     "ml_loaded": true
   },
-  "seeded_showcase_pets": 0,
+  "seeded_showcase_pets": 6,
   "browser_lgbm_model_bytes": 114828,
   "risk_assess_prob": 0.6932,
-  "risk_server_ms": 13.307,
+  "risk_server_ms": 6.992,
   "prod_weak_secret_exit_code": 1
 }
