@@ -26,7 +26,8 @@ Verified Benchmarks:
 - Base Infrastructure Cost: $5.50/mo per 1,000 MAUs ($31/mo zero-free-tier stress test)
 
 Links & Disclosure:
+- Live Application: https://rescuepulse-ai.onrender.com
 - GitHub (MIT Code / CC BY 4.0 Docs): https://github.com/flashvenkat/rescuepulse-ai
 - Kaggle Notebook: https://www.kaggle.com/code/rushendrasagar/rescuepulse-ai-v2-leak-free
-- Simulation Notice: All payment rails, receipts, and sponsor matches in this walkthrough operate strictly in sandbox simulation mode (ALLOW_REAL_PAYMENTS=false). Predicted prolonged-stay risk never hides pets or estimates donation propensity.
+- Simulation Notice: All payment rails, receipts, and sponsor matches in this walkthrough operate strictly in sandbox simulation mode (ALLOW_REAL_PAYMENTS=false). Predicted prolonged-stay risk never hides pets or estimates donation propensity. Zero external human pilot participants were surveyed (n=0).
 ```
