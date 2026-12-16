@@ -1,0 +1,22 @@
+{
+  "file": "C:\\Users\\mrush\\Downloads\\RescuePulse_AI\\submission\\demo\\RescuePulse_AI_Demo_Walkthrough.mp4",
+  "size_kb": 4686.6,
+  "duration_sec": 149.32,
+  "within_3min_limit": true,
+  "streams": [
+    {
+      "type": "video",
+      "codec": "h264",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "type": "audio",
+      "codec": "aac",
+      "width": null,
+      "height": null
+    }
+  ],
+  "narration_source": "Windows SAPI Microsoft Zira Desktop synthesized verbatim from DEMO_VOICEOVER.txt; visuals 100% live Chromium E2E capture",
+  "subtitles_file": "C:\\Users\\mrush\\Downloads\\RescuePulse_AI\\submission\\demo\\DEMO_SUBTITLES.srt"
+}

@@ -1,0 +1,250 @@
+{
+  "verified_base_counts": {
+    "total_files": 163871,
+    "train_rows": 14993,
+    "test_rows": 3972,
+    "total_images": 72776,
+    "total_metadata": 72776,
+    "total_sentiment": 18307,
+    "unique_train_rescuers": 5595,
+    "pct_adoption_speed_4": 27.99,
+    "pct_single_listing_rescuers": 67.61,
+    "pct_broad_contact_regex_reported": 38.56,
+    "pct_strict_phone_regex": 0.0,
+    "pct_strict_email_regex": 0.0,
+    "pct_masked_phone_regex": 0.0,
+    "pct_url_or_fb_regex": 0.31,
+    "pct_strict_phone_or_email": 0.0
+  },
+  "duplicate_aware_split": {
+    "rescuer_only_unique_groups": 5595,
+    "duplicate_aware_connected_components": 5579,
+    "cross_rescuer_duplicate_primary_images": 19,
+    "cross_rescuer_duplicate_descriptions_ge25ch": 7
+  },
+  "medical_keyword_audit": {
+    "prior_circular_kw_health_positive_rate_pct": 40.32,
+    "prior_circular_kw_health_match_with_word_healthy_pct": 14.59,
+    "true_tabular_injured_rate_pct": 3.43,
+    "old_kw_health_precision_vs_true_injured": 0.049,
+    "old_kw_health_recall_vs_true_injured": 0.5748,
+    "non_circular_injury_regex_precision_vs_true_injured": 0.2211,
+    "non_circular_injury_regex_recall_vs_true_injured": 0.4272,
+    "non_circular_injury_regex_f1_vs_true_injured": 0.2914,
+    "non_circular_tfidf_predicting_true_Health_2_3_roc_auc": 0.80471,
+    "non_circular_tfidf_predicting_true_Health_2_3_pr_auc": 0.27308
+  },
+  "catboost_duplicate_aware_cv": {
+    "qwk": 0.38042,
+    "accuracy": 0.35657,
+    "mae": 0.91024,
+    "prior_reported_rescuer_cv_qwk": 0.38159
+  },
+  "long_stay_risk_calibration": {
+    "roc_auc": 0.75182,
+    "roc_auc_95ci": [
+      0.74455,
+      0.76071
+    ],
+    "pr_auc": 0.5304,
+    "pr_auc_95ci": [
+      0.51572,
+      0.54746
+    ],
+    "brier_score": 0.16923,
+    "ece_10bin": 0.01321,
+    "calibration_bins": [
+      {
+        "bin": 0,
+        "low": 0.0,
+        "high": 0.1,
+        "count": 3025,
+        "obs_rate": 0.0724,
+        "mean_pred": 0.0646
+      },
+      {
+        "bin": 1,
+        "low": 0.1,
+        "high": 0.2,
+        "count": 3776,
+        "obs_rate": 0.1589,
+        "mean_pred": 0.1473
+      },
+      {
+        "bin": 2,
+        "low": 0.2,
+        "high": 0.3,
+        "count": 2493,
+        "obs_rate": 0.2651,
+        "mean_pred": 0.2476
+      },
+      {
+        "bin": 3,
+        "low": 0.3,
+        "high": 0.4,
+        "count": 1847,
+        "obs_rate": 0.347,
+        "mean_pred": 0.3489
+      },
+      {
+        "bin": 4,
+        "low": 0.4,
+        "high": 0.5,
+        "count": 1443,
+        "obs_rate": 0.4401,
+        "mean_pred": 0.4475
+      },
+      {
+        "bin": 5,
+        "low": 0.5,
+        "high": 0.6,
+        "count": 1118,
+        "obs_rate": 0.5483,
+        "mean_pred": 0.5475
+      },
+      {
+        "bin": 6,
+        "low": 0.6,
+        "high": 0.7,
+        "count": 748,
+        "obs_rate": 0.607,
+        "mean_pred": 0.6469
+      },
+      {
+        "bin": 7,
+        "low": 0.7,
+        "high": 0.8,
+        "count": 422,
+        "obs_rate": 0.6635,
+        "mean_pred": 0.7447
+      },
+      {
+        "bin": 8,
+        "low": 0.8,
+        "high": 0.9,
+        "count": 112,
+        "obs_rate": 0.7946,
+        "mean_pred": 0.8308
+      },
+      {
+        "bin": 9,
+        "low": 0.9,
+        "high": 1.0,
+        "count": 9,
+        "obs_rate": 0.5556,
+        "mean_pred": 0.9212
+      }
+    ],
+    "threshold_0_5": {
+      "precision": 0.5982,
+      "recall": 0.3433,
+      "f1": 0.4363,
+      "confusion_matrix_tn_fp_fn_tp": [
+        [
+          9828,
+          968
+        ],
+        [
+          2756,
+          1441
+        ]
+      ]
+    },
+    "subgroup_metrics": [
+      {
+        "dimension": "Species",
+        "subgroup": "Dog",
+        "n": 8132,
+        "pos_rate_pct": 29.69,
+        "mean_pred_prob": 0.303,
+        "roc_auc": 0.7546,
+        "pr_auc": 0.5535,
+        "brier": 0.1735,
+        "ece": 0.0106
+      },
+      {
+        "dimension": "Species",
+        "subgroup": "Cat",
+        "n": 6861,
+        "pos_rate_pct": 25.99,
+        "mean_pred_prob": 0.2488,
+        "roc_auc": 0.7463,
+        "pr_auc": 0.498,
+        "brier": 0.1642,
+        "ece": 0.01502
+      },
+      {
+        "dimension": "AgeGroup",
+        "subgroup": "0-3m (Baby)",
+        "n": 7952,
+        "pos_rate_pct": 18.46,
+        "mean_pred_prob": 0.1939,
+        "roc_auc": 0.711,
+        "pr_auc": 0.3713,
+        "brier": 0.1372,
+        "ece": 0.0181
+      },
+      {
+        "dimension": "AgeGroup",
+        "subgroup": "4-12m (Young)",
+        "n": 4259,
+        "pos_rate_pct": 38.08,
+        "mean_pred_prob": 0.3709,
+        "roc_auc": 0.7004,
+        "pr_auc": 0.5676,
+        "brier": 0.2096,
+        "ece": 0.02707
+      },
+      {
+        "dimension": "AgeGroup",
+        "subgroup": "13-36m (Adult)",
+        "n": 1824,
+        "pos_rate_pct": 42.82,
+        "mean_pred_prob": 0.4024,
+        "roc_auc": 0.743,
+        "pr_auc": 0.6465,
+        "brier": 0.2037,
+        "ece": 0.03226
+      },
+      {
+        "dimension": "AgeGroup",
+        "subgroup": ">36m (Senior)",
+        "n": 958,
+        "pos_rate_pct": 34.03,
+        "mean_pred_prob": 0.3283,
+        "roc_auc": 0.744,
+        "pr_auc": 0.5688,
+        "brier": 0.1902,
+        "ece": 0.03896
+      },
+      {
+        "dimension": "Region",
+        "subgroup": "Klang Valley (Selangor+KL)",
+        "n": 12559,
+        "pos_rate_pct": 26.63,
+        "mean_pred_prob": 0.2694,
+        "roc_auc": 0.7533,
+        "pr_auc": 0.5158,
+        "brier": 0.1644,
+        "ece": 0.00893
+      },
+      {
+        "dimension": "Region",
+        "subgroup": "Other States",
+        "n": 2434,
+        "pos_rate_pct": 35.05,
+        "mean_pred_prob": 0.3236,
+        "roc_auc": 0.7346,
+        "pr_auc": 0.5879,
+        "brier": 0.1942,
+        "ece": 0.03646
+      }
+    ],
+    "missing_input_degradation_fold4": {
+      "complete_multimodal_auc": 0.7365,
+      "missing_images_and_vision_auc": 0.7066,
+      "missing_text_and_sentiment_auc": 0.721,
+      "tabular_only_missing_all_unstructured_auc": 0.6757
+    }
+  }
+}

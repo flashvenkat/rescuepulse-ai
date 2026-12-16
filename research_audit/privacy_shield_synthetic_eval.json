@@ -1,0 +1,330 @@
+{
+  "evaluation_type": "Synthetic controlled PII benchmark (30 test cases: 18 positive PII, 12 clean non-PII)",
+  "tp": 18,
+  "fp": 0,
+  "fn": 0,
+  "tn": 12,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "cases": [
+    {
+      "case_id": 1,
+      "expected_pii": true,
+      "predicted_pii": true,
+      "expected_types": [
+        "PHONE_MY"
+      ],
+      "detected_types": [
+        "PHONE_MY"
+      ],
+      "correct": true
+    },
+    {
+      "case_id": 2,
+      "expected_pii": true,
+      "predicted_pii": true,
+      "expected_types": [
+        "PHONE_MY",
+        "EMAIL"
+      ],
+      "detected_types": [
+        "PHONE_MY",
+        "EMAIL"
+      ],
+      "correct": true
+    },
+    {
+      "case_id": 3,
+      "expected_pii": true,
+      "predicted_pii": true,
+      "expected_types": [
+        "PHONE_MY"
+      ],
+      "detected_types": [
+        "WHATSAPP_HANDLE"
+      ],
+      "correct": true
+    },
+    {
+      "case_id": 4,
+      "expected_pii": true,
+      "predicted_pii": true,
+      "expected_types": [
+        "WHATSAPP_HANDLE"
+      ],
+      "detected_types": [
+        "WHATSAPP_HANDLE"
+      ],
+      "correct": true
+    },
+    {
+      "case_id": 5,
+      "expected_pii": true,
+      "predicted_pii": true,
+      "expected_types": [
+        "SOCIAL_HANDLE",
+        "PHONE_MY"
+      ],
+      "detected_types": [
+        "SOCIAL_HANDLE",
+        "PHONE_MY"
+      ],
+      "correct": true
+    },
+    {
+      "case_id": 6,
+      "expected_pii": true,
+      "predicted_pii": true,
+      "expected_types": [
+        "STREET_ADDRESS"
+      ],
+      "detected_types": [
+        "STREET_ADDRESS"
+      ],
+      "correct": true
+    },
+    {
+      "case_id": 7,
+      "expected_pii": true,
+      "predicted_pii": true,
+      "expected_types": [
+        "IC_OR_BANK_ACCT"
+      ],
+      "detected_types": [
+        "IC_OR_BANK_ACCT"
+      ],
+      "correct": true
+    },
+    {
+      "case_id": 8,
+      "expected_pii": true,
+      "predicted_pii": true,
+      "expected_types": [
+        "EMAIL"
+      ],
+      "detected_types": [
+        "EMAIL"
+      ],
+      "correct": true
+    },
+    {
+      "case_id": 9,
+      "expected_pii": true,
+      "predicted_pii": true,
+      "expected_types": [
+        "PHONE_MY"
+      ],
+      "detected_types": [
+        "WHATSAPP_HANDLE"
+      ],
+      "correct": true
+    },
+    {
+      "case_id": 10,
+      "expected_pii": true,
+      "predicted_pii": true,
+      "expected_types": [
+        "STREET_ADDRESS"
+      ],
+      "detected_types": [
+        "STREET_ADDRESS"
+      ],
+      "correct": true
+    },
+    {
+      "case_id": 11,
+      "expected_pii": true,
+      "predicted_pii": true,
+      "expected_types": [
+        "PHONE_MY"
+      ],
+      "detected_types": [
+        "PHONE_MY"
+      ],
+      "correct": true
+    },
+    {
+      "case_id": 12,
+      "expected_pii": true,
+      "predicted_pii": true,
+      "expected_types": [
+        "SOCIAL_HANDLE",
+        "EMAIL"
+      ],
+      "detected_types": [
+        "SOCIAL_HANDLE",
+        "EMAIL"
+      ],
+      "correct": true
+    },
+    {
+      "case_id": 13,
+      "expected_pii": true,
+      "predicted_pii": true,
+      "expected_types": [
+        "WHATSAPP_HANDLE"
+      ],
+      "detected_types": [
+        "SOCIAL_HANDLE"
+      ],
+      "correct": true
+    },
+    {
+      "case_id": 14,
+      "expected_pii": true,
+      "predicted_pii": true,
+      "expected_types": [
+        "STREET_ADDRESS"
+      ],
+      "detected_types": [
+        "STREET_ADDRESS"
+      ],
+      "correct": true
+    },
+    {
+      "case_id": 15,
+      "expected_pii": true,
+      "predicted_pii": true,
+      "expected_types": [
+        "PHONE_MY"
+      ],
+      "detected_types": [
+        "PHONE_MY"
+      ],
+      "correct": true
+    },
+    {
+      "case_id": 16,
+      "expected_pii": true,
+      "predicted_pii": true,
+      "expected_types": [
+        "PHONE_MY"
+      ],
+      "detected_types": [
+        "PHONE_MY"
+      ],
+      "correct": true
+    },
+    {
+      "case_id": 17,
+      "expected_pii": true,
+      "predicted_pii": true,
+      "expected_types": [
+        "EMAIL"
+      ],
+      "detected_types": [
+        "EMAIL"
+      ],
+      "correct": true
+    },
+    {
+      "case_id": 18,
+      "expected_pii": true,
+      "predicted_pii": true,
+      "expected_types": [
+        "STREET_ADDRESS"
+      ],
+      "detected_types": [
+        "STREET_ADDRESS"
+      ],
+      "correct": true
+    },
+    {
+      "case_id": 19,
+      "expected_pii": false,
+      "predicted_pii": false,
+      "expected_types": [],
+      "detected_types": [],
+      "correct": true
+    },
+    {
+      "case_id": 20,
+      "expected_pii": false,
+      "predicted_pii": false,
+      "expected_types": [],
+      "detected_types": [],
+      "correct": true
+    },
+    {
+      "case_id": 21,
+      "expected_pii": false,
+      "predicted_pii": false,
+      "expected_types": [],
+      "detected_types": [],
+      "correct": true
+    },
+    {
+      "case_id": 22,
+      "expected_pii": false,
+      "predicted_pii": false,
+      "expected_types": [],
+      "detected_types": [],
+      "correct": true
+    },
+    {
+      "case_id": 23,
+      "expected_pii": false,
+      "predicted_pii": false,
+      "expected_types": [],
+      "detected_types": [],
+      "correct": true
+    },
+    {
+      "case_id": 24,
+      "expected_pii": false,
+      "predicted_pii": false,
+      "expected_types": [],
+      "detected_types": [],
+      "correct": true
+    },
+    {
+      "case_id": 25,
+      "expected_pii": false,
+      "predicted_pii": false,
+      "expected_types": [],
+      "detected_types": [],
+      "correct": true
+    },
+    {
+      "case_id": 26,
+      "expected_pii": false,
+      "predicted_pii": false,
+      "expected_types": [],
+      "detected_types": [],
+      "correct": true
+    },
+    {
+      "case_id": 27,
+      "expected_pii": false,
+      "predicted_pii": false,
+      "expected_types": [],
+      "detected_types": [],
+      "correct": true
+    },
+    {
+      "case_id": 28,
+      "expected_pii": false,
+      "predicted_pii": false,
+      "expected_types": [],
+      "detected_types": [],
+      "correct": true
+    },
+    {
+      "case_id": 29,
+      "expected_pii": false,
+      "predicted_pii": false,
+      "expected_types": [],
+      "detected_types": [],
+      "correct": true
+    },
+    {
+      "case_id": 30,
+      "expected_pii": false,
+      "predicted_pii": false,
+      "expected_types": [],
+      "detected_types": [],
+      "correct": true
+    }
+  ]
+}

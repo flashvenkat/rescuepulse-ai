@@ -1,0 +1,11 @@
+In Malaysia's historical PetFinder.my dataset of 14,993 listings, 27.99% of pets waited over 100 days unadopted and 67.61% of rescuers posted alone. RescuePulse AI helps non-adopting visitors become transparent monthly Virtual Fosters—with zero paid inference APIs.
+
+On fresh inputs, our nested-CV LightGBM Browser-50 model evaluates identically on server CPU and right inside browser JavaScript—27.3 kilobytes gzipped with zero WASM downloads and exact zero-delta parity across 120 test cases. It surfaces uncertainty bands and ethical guardrails so pets are never hidden.
+
+Solo rescuers get zero-GPU Canvas photo QA, bilingual structured drafts without fabricated vet claims, and PrivacyShield redacting personal phone numbers and emails before human confirmation.
+
+Visitors who cannot adopt today pledge RM15 to RM50 monthly toward itemized vaccines or kibble. Simulated Malaysian FPX preserves RM24 of a RM25 gift, and Idempotency-Key locks reject duplicate replays with 409 Conflict.
+
+Our Impact Ledger strictly separates simulated gifts from self-reported expenses. And our Model Transparency dashboard documents every audit correction—eliminating V1 cross-fold SVD leakage, removing 29.5 MB WASM overhead, and proving calibration without fake metrics.
+
+At $5.50 Base infrastructure per thousand active users—remaining sustainable even under zero free tiers—RescuePulse AI is MIT open-source, pilot-ready, and built honestly for Malaysian animal welfare. Adopt. Sponsor. Save Lives.

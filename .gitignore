@@ -1,0 +1,39 @@
+# Python & Environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+catboost_info/
+.ipynb_checkpoints/
+
+# Node & Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/*.tsbuildinfo
+npm-debug.log*
+
+# Databases, Secrets & Runtime Logs
+*.db
+*.sqlite
+*.sqlite3
+.env
+.env.local
+*.log
+clean_build_tmp/
+.kaggle/
+submission/demo/*Draft*
+
+# Restricted / Raw External Datasets (NEVER commit)
+petfinder-adoption-prediction/
+*.zip
+ml/artifacts/raw_cache/
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

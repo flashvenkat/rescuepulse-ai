@@ -1,0 +1,70 @@
+{
+  "n_cases": 120,
+  "server_runtime": "LightGBM Browser-50 + Nested Isotonic (Python CPU)",
+  "browser_runtime": "Pure JS LightGBM Browser-50 + Isotonic (edgeMl.ts via Vite SSR)",
+  "max_abs_diff": 0.0,
+  "mean_abs_diff": 0.0,
+  "exact_match_count_1e4": 120,
+  "sample_pairs": [
+    {
+      "case": 0,
+      "server": 0.5477,
+      "browser": 0.5477,
+      "diff": 0.0
+    },
+    {
+      "case": 1,
+      "server": 0.6659,
+      "browser": 0.6659,
+      "diff": 0.0
+    },
+    {
+      "case": 2,
+      "server": 0.6659,
+      "browser": 0.6659,
+      "diff": 0.0
+    },
+    {
+      "case": 3,
+      "server": 0.2202,
+      "browser": 0.2202,
+      "diff": 0.0
+    },
+    {
+      "case": 4,
+      "server": 0.7895,
+      "browser": 0.7895,
+      "diff": 0.0
+    },
+    {
+      "case": 5,
+      "server": 0.3874,
+      "browser": 0.3874,
+      "diff": 0.0
+    },
+    {
+      "case": 6,
+      "server": 0.4419,
+      "browser": 0.4419,
+      "diff": 0.0
+    },
+    {
+      "case": 7,
+      "server": 0.514,
+      "browser": 0.514,
+      "diff": 0.0
+    },
+    {
+      "case": 8,
+      "server": 0.7895,
+      "browser": 0.7895,
+      "diff": 0.0
+    },
+    {
+      "case": 9,
+      "server": 0.6932,
+      "browser": 0.6932,
+      "diff": 0.0
+    }
+  ]
+}

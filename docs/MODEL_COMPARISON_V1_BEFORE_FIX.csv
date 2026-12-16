@@ -1,0 +1,11 @@
+model,features,cv_scheme,roc_auc,pr_auc,brier_score,ece_10bin,precision_05,recall_05,f1_05,train_sec,warm_cpu_ms,artifact_kb
+Majority Prior Baseline,None (0),5-Fold Duplicate-Aware GroupKFold,0.47889,0.26932,0.2017,0.0,0.0,0.0,0.0,0.0,0.005,0.2
+Logistic Regression (L2),Tabular (25),5-Fold Duplicate-Aware GroupKFold,0.71447,0.48572,0.17809,0.0172,0.5759,0.2213,0.3198,0.13,0.1661,1.8
+Logistic Regression (L2),Deployable Multimodal (75),5-Fold Duplicate-Aware GroupKFold,0.72215,0.49832,0.17644,0.01356,0.5774,0.2728,0.3706,0.31,0.1749,3.2
+Decision Tree (depth=5),Deployable Multimodal (75),5-Fold Duplicate-Aware GroupKFold,0.69827,0.4558,0.1825,0.02317,0.5219,0.2873,0.3706,0.8,0.0508,8.6
+LightGBM Classifier,Tabular (25),5-Fold Duplicate-Aware GroupKFold,0.75144,0.53182,0.16916,0.0153,0.5955,0.3557,0.4454,1.24,0.5901,1009.2
+LightGBM Classifier (Raw),Deployable Multimodal (75),5-Fold Duplicate-Aware GroupKFold,0.74528,0.51816,0.17125,0.01558,0.584,0.3379,0.4281,3.11,0.6179,1090.2
+XGBoost Classifier,Deployable Multimodal (75),5-Fold Duplicate-Aware GroupKFold,0.74722,0.52529,0.17031,0.01289,0.5892,0.329,0.4223,4.58,0.463,796.7
+CatBoost (Brier Regressor -> ONNX),Deployable Multimodal (75),5-Fold Duplicate-Aware GroupKFold,0.7498,0.52829,0.16992,0.01813,0.5957,0.3181,0.4147,11.28,0.45,380.0
+CatBoost + OOF Isotonic Calibrated,Deployable Multimodal (75),5-Fold Duplicate-Aware GroupKFold,0.74614,0.51461,0.1704,0.00868,0.578,0.3012,0.396,11.29,0.48,382.0
+Calibrated Ensemble (CB+LGB+LR),Deployable Multimodal (75),5-Fold Duplicate-Aware GroupKFold,0.74962,0.51967,0.16938,0.0092,0.5785,0.3162,0.4089,0.0,1.25,1500.0

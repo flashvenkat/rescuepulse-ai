@@ -1,0 +1,5 @@
+runtime,artifact,size_kb,cold_ms,warm_ms,max_parity_diff_vs_ref
+CatBoost Native Python CPU,catboost_longstay.joblib,502.9,0.9194,0.5899,0.0
+ONNX Runtime CPU (CatBoost ONNX),rescue_risk_catboost.onnx,2089.6,1.2496,0.2969,3.5e-07
+LightGBM Python CPU,lightgbm_longstay.joblib,1092.5,1.2,0.5583,0.0
+Edge Linear/Logistic JSON (Server/Browser Math),rescue_risk_edge.json,5.3,0.6582,0.2115,5e-08

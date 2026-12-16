@@ -1,0 +1,33 @@
+# Docker build exclusion rules (Priority 5)
+# Strictly exclude raw datasets, secrets, local DBs, dev caches & node_modules
+.git/
+.gitignore
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/*.tsbuildinfo
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+catboost_info/
+.ipynb_checkpoints/
+*.db
+*.sqlite
+*.sqlite3
+.env
+.env.local
+*.log
+*.zip
+*.mp4
+notebooks/
+screenshots/
+research_audit/*.parquet
+financial/*.xlsx
+submission/
+tests/
+scripts/*
+!scripts/prepare_assets.py
+clean_build_tmp/

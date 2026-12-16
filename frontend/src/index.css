@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+:root {
+  --bg-warm: #FAF8F4;
+  --forest: #184D37;
+  --teal: #2A7B76;
+  --amber: #B45309;
+}
+
+body {
+  background-color: var(--bg-warm);
+  color: #1A2421;
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+button, a, input, select, textarea {
+  outline-offset: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid #2A7B76;
+}

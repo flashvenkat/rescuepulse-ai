@@ -1,0 +1,5 @@
+condition,n,roc_auc,brier
+Complete Held-Out Fold 4,2998,0.7458,0.1756
+Missing All Photo / CV Features,2998,0.7111,0.2724
+Missing Description / NLP Features,2998,0.7422,0.1829
+Medical Statuses All 'Not Sure' (3),2998,0.732,0.1807

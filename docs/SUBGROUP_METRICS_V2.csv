@@ -1,0 +1,9 @@
+dimension,subgroup,n,pos_rate_pct,roc_auc,pr_auc,brier,ece
+Species,Dog,8132,29.69,0.7705,0.5702,0.1683,0.0063
+Species,Cat,6861,25.99,0.7512,0.5065,0.1622,0.00518
+AgeGroup,0-3m (Baby),7952,18.46,0.7269,0.3936,0.1333,0.00531
+AgeGroup,4-12m (Young),4259,38.08,0.7119,0.5805,0.2056,0.0052
+AgeGroup,13-36m (Adult),1824,42.82,0.7443,0.6454,0.2017,0.0213
+AgeGroup,>36m (Senior),958,34.03,0.7486,0.5995,0.1858,0.00865
+Region,Klang Valley (Selangor+KL),12559,26.63,0.7629,0.5323,0.1611,0.0069
+Region,Other Malaysian States,2434,35.05,0.7519,0.595,0.1882,0.02544

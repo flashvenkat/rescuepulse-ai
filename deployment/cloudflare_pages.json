@@ -1,0 +1,21 @@
+{
+  "project_name": "rescuepulse-ai-web",
+  "framework": "vite-react-ts",
+  "build": {
+    "command": "cd frontend && npm ci && npm run build",
+    "output_directory": "frontend/dist",
+    "node_version": "20"
+  },
+  "edge_inference_assets": [
+    "frontend/public/models/rescue_risk_catboost.onnx",
+    "frontend/public/models/rescue_risk_edge.json"
+  ],
+  "security_headers_recommended": {
+    "/*": {
+      "X-Frame-Options": "DENY",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  },
+  "status": "Prepared locally — NOT deployed publicly pending explicit authorization."
+}

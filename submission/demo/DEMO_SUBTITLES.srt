@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:28,680
+27.99% of PetFinder pets waited >100d; 67.61% rescuers solo. RescuePulse AI -> Virtual Fosters.
+
+2
+00:00:28,680 --> 00:00:57,200
+LightGBM Browser-50 (0.7631 AUC, 0.0054 ECE): 27.3 KB gz JS, 0 MB WASM, 120/120 exact parity.
+
+3
+00:00:57,200 --> 00:01:13,160
+Canvas PawStudio ($0 GPU) + PrivacyShield (1.00 F1 synth) protect donors & solo rescuers.
+
+4
+00:01:13,160 --> 00:01:33,240
+Adopt or Sponsor: RM15-RM50 FPX sim (RM24 net / RM25) with strict HTTP 409 replay locks.
+
+5
+00:01:33,240 --> 00:01:59,520
+Model Transparency documents V1->V2 leakage removal (no svd_oof, CIs, missing-photo ablation).
+
+6
+00:01:59,520 --> 00:02:29,280
+$5.50/mo Base infra per 1k MAUs ($31 zero-free-tier stress). MIT Code | CC BY 4.0 Docs.

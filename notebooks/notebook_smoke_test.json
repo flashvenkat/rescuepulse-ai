@@ -1,0 +1,39 @@
+{
+  "notebook": "C:\\Users\\mrush\\Downloads\\RescuePulse_AI\\notebooks\\RescuePulse_AI_Kaggle_Notebook.ipynb",
+  "total_code_cells_executed": 5,
+  "total_duration_sec": 110.64,
+  "environment": "Local Windows Python 3.12.10 against C:\\Users\\mrush\\Downloads\\petfinder-adoption-prediction",
+  "kaggle_cloud_execution_status": "Not executed inside live Kaggle cloud container; KAGGLE_DIR fallback verified locally.",
+  "cells": [
+    {
+      "cell_index": 2,
+      "duration_sec": 1.845,
+      "stdout": "Dataset discovered cleanly at: C:\\Users\\mrush\\Downloads\\petfinder-adoption-prediction\nVersions -> numpy:2.5.5, pandas:3.1.2, sklearn:1.10.0, lgbm:4.7.0, catboost:1.2.10",
+      "status": "passed"
+    },
+    {
+      "cell_index": 4,
+      "duration_sec": 0.03,
+      "stdout": "Train: (14993, 24) | Test: (3972, 23) | Train/Test RescuerID overlap: 0\nTarget AdoptionSpeed distribution (%):\n{0: 2.73, 1: 20.61, 2: 26.93, 3: 21.74, 4: 27.99}",
+      "status": "passed"
+    },
+    {
+      "cell_index": 6,
+      "duration_sec": 75.847,
+      "stdout": "PrivacyShield redaction sample: Call [REDACTED_PHONE_MY] or [REDACTED_EMAIL]\nCanonical Browser-50 feature matrix shape (identical to web app): (14993, 50)",
+      "status": "passed"
+    },
+    {
+      "cell_index": 8,
+      "duration_sec": 32.655,
+      "stdout": "Unique Rescuers: 5595 | Connected Groups: 5579\nLogistic Regression (Browser-50)                 | AUC=0.73039 | PR=0.50628 | Brier=0.17449 | ECE=0.01386\nLightGBM Browser-50 (Raw)                        | AUC=0.76479 | PR=0.55277 | Brier=0.16505 | ECE=0.01496\nLightGBM Browser-50 + Nested Isotonic [SELECTED] | AUC=0.76393 | PR=0.54699 | Brier=0.16515 | ECE=0.00836\nLightGBM Multimodal-75 (Leak-Free Fold SVD)      | AUC=0.75709 | PR=0.53733 | Brier=0.16729 | ECE=0.00541\nCatBoost Browser-50 + Nested Isotonic (ONNX)     | AUC=0.76562 | PR=0.54795 | Brier=0.16495 | ECE=0.00511",
+      "status": "passed"
+    },
+    {
+      "cell_index": 10,
+      "duration_sec": 0.259,
+      "stdout": "Dogs                         | n= 8132 | AUC=0.7710 | ECE=0.0042\nCats                         | n= 6861 | AUC=0.7523 | ECE=0.0029\nKlang Valley (Selangor+KL)   | n=12559 | AUC=0.7642 | ECE=0.0079\nOther Malaysian States       | n= 2434 | AUC=0.7501 | ECE=0.0239\nExported Pure-JS LightGBM JSON: 112.7 KB raw | 27.2 KB gzipped (0.00 MB WASM)\nSample fresh-input calibrated probability: 0.3943",
+      "status": "passed"
+    }
+  ]
+}

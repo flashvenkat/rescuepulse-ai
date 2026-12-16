@@ -1,0 +1,4 @@
+Markdown word count (whitespace tokens): 1144
+Plain-text word count: 1015
+Strict Limit: 1500
+Compliant: True

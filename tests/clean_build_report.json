@@ -1,0 +1,8 @@
+{
+  "clean_checkout_status": "PASSED",
+  "prepare_npm_ci_vite_sec": 11.88,
+  "frontend_models_synced": true,
+  "fresh_inference_verified": true,
+  "docker_daemon_available": false,
+  "docker_note": "Docker CLI v29.9.3 installed locally, but Docker Desktop daemon is offline (//./pipe/dockerDesktopLinuxEngine unavailable); live container build unexecuted."
+}

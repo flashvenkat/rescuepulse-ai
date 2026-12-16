@@ -1,0 +1,14 @@
+model,features,cv_scheme,roc_auc,pr_auc,brier_score,ece_10bin,precision_05,recall_05,f1_05,train_sec,warm_cpu_ms,artifact_kb,browser_wasm_mb
+Majority Prior Baseline,None (0),5-Fold Nested Leak-Free GroupKFold,0.47889,0.26932,0.2017,0.0,0.0,0.0,0.0,0.0,0.004,0.2,0.0
+Logistic Regression (L2),Tabular (25),5-Fold Nested Leak-Free GroupKFold,0.7145,0.48594,0.17806,0.01689,0.5765,0.2225,0.3211,0.16,0.1606,1.8,0.0
+Logistic Regression (L2),Browser-50 (Zero WASM),5-Fold Nested Leak-Free GroupKFold,0.73224,0.50979,0.17393,0.01172,0.591,0.2754,0.3758,0.22,0.1472,2.5,0.0
+"Logistic Regression (L2, Leak-Free 75)","Multimodal (75, Fold SVD)",5-Fold Nested Leak-Free GroupKFold,0.73129,0.50999,0.17414,0.01302,0.5714,0.2871,0.3822,5.82,0.21,3.5,0.0
+Decision Tree (depth=5),Browser-50 (Zero WASM),5-Fold Nested Leak-Free GroupKFold,0.70206,0.4659,0.18076,0.02067,0.5442,0.3007,0.3874,0.36,0.0522,8.4,0.0
+Random Forest (depth=10),Browser-50 (160 trees),5-Fold Nested Leak-Free GroupKFold,0.74672,0.52447,0.17147,0.03619,0.6304,0.2016,0.3055,6.57,15.4082,7449.1,0.0
+LightGBM (Tabular 25 + Nested Iso),Tabular (25),5-Fold Nested Leak-Free GroupKFold,0.75616,0.53504,0.16757,0.00762,0.6145,0.3095,0.4117,6.06,0.5822,312.0,0.0
+LightGBM Browser-50 (Raw Nested),Browser-50 (Zero WASM),5-Fold Nested Leak-Free GroupKFold,0.76419,0.55056,0.16529,0.01331,0.6128,0.3281,0.4274,9.29,0.6338,313.3,0.0
+LightGBM Browser-50 + Nested Isotonic,Browser-50 (Zero WASM),5-Fold Nested Leak-Free GroupKFold,0.76308,0.54497,0.1655,0.00544,0.6171,0.319,0.4206,13.42,0.6338,313.3,0.0
+LightGBM Multimodal-75 (Leak-Free Nested + Iso),"Multimodal (75, Fold SVD)",5-Fold Nested Leak-Free GroupKFold,0.75652,0.53408,0.1677,0.0078,0.6133,0.3283,0.4277,31.07,0.72,900.0,0.0
+XGBoost Classifier,Browser-50,5-Fold Nested Leak-Free GroupKFold,0.76402,0.54667,0.16553,0.00681,0.6158,0.3364,0.4351,1.74,0.3912,555.6,0.0
+CatBoost Browser-50 + Nested Isotonic (ONNX),Browser-50 (Requires 29.5MB WASM in Browser),5-Fold Nested Leak-Free GroupKFold,0.76422,0.54655,0.16524,0.00494,0.6165,0.3355,0.4345,12.18,0.25,520.0,29.52
+CatBoost Multimodal-75 + Nested Isotonic (ONNX),"Multimodal (75, Fold SVD)",5-Fold Nested Leak-Free GroupKFold,0.759,0.54302,0.16649,0.00591,0.6062,0.3495,0.4434,49.41,0.3,2089.6,29.52

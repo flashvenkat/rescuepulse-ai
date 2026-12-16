@@ -1,0 +1,992 @@
+{
+  "selected_model": "LightGBM Classifier (Browser-50 + Nested Isotonic Calibration)",
+  "selected_hyperparameters": {
+    "n_estimators": 180,
+    "num_leaves": 15,
+    "learning_rate": 0.04,
+    "min_child_samples": 40
+  },
+  "onnx_tensor_inspection": {
+    "file": "rescue_risk_browser50_catboost.onnx",
+    "input": {
+      "name": "features",
+      "shape": "['N', 50]",
+      "type": "tensor(float)"
+    },
+    "output": {
+      "name": "predictions",
+      "shape": "['N']",
+      "type": "tensor(float)"
+    },
+    "max_diff_vs_catboost": 1.2e-07
+  },
+  "pure_js_lgbm_parity": {
+    "artifact": "rescue_risk_browser_lgbm.json",
+    "raw_kb": 112.1,
+    "gzip_kb": 27.3,
+    "wasm_mb": 0.0,
+    "tested_cases": 150,
+    "max_abs_diff_vs_python": 4.545e-07
+  },
+  "model_comparison": [
+    {
+      "model": "Majority Prior Baseline",
+      "features": "None (0)",
+      "cv_scheme": "5-Fold Nested Leak-Free GroupKFold",
+      "roc_auc": 0.47889,
+      "pr_auc": 0.26932,
+      "brier_score": 0.2017,
+      "ece_10bin": 0.0,
+      "precision_05": 0.0,
+      "recall_05": 0.0,
+      "f1_05": 0.0,
+      "train_sec": 0.0,
+      "warm_cpu_ms": 0.004,
+      "artifact_kb": 0.2,
+      "browser_wasm_mb": 0.0
+    },
+    {
+      "model": "Logistic Regression (L2)",
+      "features": "Tabular (25)",
+      "cv_scheme": "5-Fold Nested Leak-Free GroupKFold",
+      "roc_auc": 0.7145,
+      "pr_auc": 0.48594,
+      "brier_score": 0.17806,
+      "ece_10bin": 0.01689,
+      "precision_05": 0.5765,
+      "recall_05": 0.2225,
+      "f1_05": 0.3211,
+      "train_sec": 0.16,
+      "warm_cpu_ms": 0.1606,
+      "artifact_kb": 1.8,
+      "browser_wasm_mb": 0.0
+    },
+    {
+      "model": "Logistic Regression (L2)",
+      "features": "Browser-50 (Zero WASM)",
+      "cv_scheme": "5-Fold Nested Leak-Free GroupKFold",
+      "roc_auc": 0.73224,
+      "pr_auc": 0.50979,
+      "brier_score": 0.17393,
+      "ece_10bin": 0.01172,
+      "precision_05": 0.591,
+      "recall_05": 0.2754,
+      "f1_05": 0.3758,
+      "train_sec": 0.22,
+      "warm_cpu_ms": 0.1472,
+      "artifact_kb": 2.5,
+      "browser_wasm_mb": 0.0
+    },
+    {
+      "model": "Logistic Regression (L2, Leak-Free 75)",
+      "features": "Multimodal (75, Fold SVD)",
+      "cv_scheme": "5-Fold Nested Leak-Free GroupKFold",
+      "roc_auc": 0.73129,
+      "pr_auc": 0.50999,
+      "brier_score": 0.17414,
+      "ece_10bin": 0.01302,
+      "precision_05": 0.5714,
+      "recall_05": 0.2871,
+      "f1_05": 0.3822,
+      "train_sec": 5.82,
+      "warm_cpu_ms": 0.21,
+      "artifact_kb": 3.5,
+      "browser_wasm_mb": 0.0
+    },
+    {
+      "model": "Decision Tree (depth=5)",
+      "features": "Browser-50 (Zero WASM)",
+      "cv_scheme": "5-Fold Nested Leak-Free GroupKFold",
+      "roc_auc": 0.70206,
+      "pr_auc": 0.4659,
+      "brier_score": 0.18076,
+      "ece_10bin": 0.02067,
+      "precision_05": 0.5442,
+      "recall_05": 0.3007,
+      "f1_05": 0.3874,
+      "train_sec": 0.36,
+      "warm_cpu_ms": 0.0522,
+      "artifact_kb": 8.4,
+      "browser_wasm_mb": 0.0
+    },
+    {
+      "model": "Random Forest (depth=10)",
+      "features": "Browser-50 (160 trees)",
+      "cv_scheme": "5-Fold Nested Leak-Free GroupKFold",
+      "roc_auc": 0.74672,
+      "pr_auc": 0.52447,
+      "brier_score": 0.17147,
+      "ece_10bin": 0.03619,
+      "precision_05": 0.6304,
+      "recall_05": 0.2016,
+      "f1_05": 0.3055,
+      "train_sec": 6.57,
+      "warm_cpu_ms": 15.4082,
+      "artifact_kb": 7449.1,
+      "browser_wasm_mb": 0.0
+    },
+    {
+      "model": "LightGBM (Tabular 25 + Nested Iso)",
+      "features": "Tabular (25)",
+      "cv_scheme": "5-Fold Nested Leak-Free GroupKFold",
+      "roc_auc": 0.75616,
+      "pr_auc": 0.53504,
+      "brier_score": 0.16757,
+      "ece_10bin": 0.00762,
+      "precision_05": 0.6145,
+      "recall_05": 0.3095,
+      "f1_05": 0.4117,
+      "train_sec": 6.06,
+      "warm_cpu_ms": 0.5822,
+      "artifact_kb": 312.0,
+      "browser_wasm_mb": 0.0
+    },
+    {
+      "model": "LightGBM Browser-50 (Raw Nested)",
+      "features": "Browser-50 (Zero WASM)",
+      "cv_scheme": "5-Fold Nested Leak-Free GroupKFold",
+      "roc_auc": 0.76419,
+      "pr_auc": 0.55056,
+      "brier_score": 0.16529,
+      "ece_10bin": 0.01331,
+      "precision_05": 0.6128,
+      "recall_05": 0.3281,
+      "f1_05": 0.4274,
+      "train_sec": 9.29,
+      "warm_cpu_ms": 0.6338,
+      "artifact_kb": 313.3,
+      "browser_wasm_mb": 0.0
+    },
+    {
+      "model": "LightGBM Browser-50 + Nested Isotonic",
+      "features": "Browser-50 (Zero WASM)",
+      "cv_scheme": "5-Fold Nested Leak-Free GroupKFold",
+      "roc_auc": 0.76308,
+      "pr_auc": 0.54497,
+      "brier_score": 0.1655,
+      "ece_10bin": 0.00544,
+      "precision_05": 0.6171,
+      "recall_05": 0.319,
+      "f1_05": 0.4206,
+      "train_sec": 13.42,
+      "warm_cpu_ms": 0.6338,
+      "artifact_kb": 313.3,
+      "browser_wasm_mb": 0.0
+    },
+    {
+      "model": "LightGBM Multimodal-75 (Leak-Free Nested + Iso)",
+      "features": "Multimodal (75, Fold SVD)",
+      "cv_scheme": "5-Fold Nested Leak-Free GroupKFold",
+      "roc_auc": 0.75652,
+      "pr_auc": 0.53408,
+      "brier_score": 0.1677,
+      "ece_10bin": 0.0078,
+      "precision_05": 0.6133,
+      "recall_05": 0.3283,
+      "f1_05": 0.4277,
+      "train_sec": 31.07,
+      "warm_cpu_ms": 0.72,
+      "artifact_kb": 900.0,
+      "browser_wasm_mb": 0.0
+    },
+    {
+      "model": "XGBoost Classifier",
+      "features": "Browser-50",
+      "cv_scheme": "5-Fold Nested Leak-Free GroupKFold",
+      "roc_auc": 0.76402,
+      "pr_auc": 0.54667,
+      "brier_score": 0.16553,
+      "ece_10bin": 0.00681,
+      "precision_05": 0.6158,
+      "recall_05": 0.3364,
+      "f1_05": 0.4351,
+      "train_sec": 1.74,
+      "warm_cpu_ms": 0.3912,
+      "artifact_kb": 555.6,
+      "browser_wasm_mb": 0.0
+    },
+    {
+      "model": "CatBoost Browser-50 + Nested Isotonic (ONNX)",
+      "features": "Browser-50 (Requires 29.5MB WASM in Browser)",
+      "cv_scheme": "5-Fold Nested Leak-Free GroupKFold",
+      "roc_auc": 0.76422,
+      "pr_auc": 0.54655,
+      "brier_score": 0.16524,
+      "ece_10bin": 0.00494,
+      "precision_05": 0.6165,
+      "recall_05": 0.3355,
+      "f1_05": 0.4345,
+      "train_sec": 12.18,
+      "warm_cpu_ms": 0.25,
+      "artifact_kb": 520.0,
+      "browser_wasm_mb": 29.52
+    },
+    {
+      "model": "CatBoost Multimodal-75 + Nested Isotonic (ONNX)",
+      "features": "Multimodal (75, Fold SVD)",
+      "cv_scheme": "5-Fold Nested Leak-Free GroupKFold",
+      "roc_auc": 0.759,
+      "pr_auc": 0.54302,
+      "brier_score": 0.16649,
+      "ece_10bin": 0.00591,
+      "precision_05": 0.6062,
+      "recall_05": 0.3495,
+      "f1_05": 0.4434,
+      "train_sec": 49.41,
+      "warm_cpu_ms": 0.3,
+      "artifact_kb": 2089.6,
+      "browser_wasm_mb": 29.52
+    }
+  ],
+  "model_comparison_ci": [
+    {
+      "model": "Logistic Regression (L2)",
+      "features": "Tabular (25)",
+      "cv_scheme": "5-Fold Nested Leak-Free GroupKFold",
+      "roc_auc": 0.7145,
+      "pr_auc": 0.48594,
+      "brier_score": 0.17806,
+      "ece_10bin": 0.01689,
+      "precision_05": 0.5765,
+      "recall_05": 0.2225,
+      "f1_05": 0.3211,
+      "train_sec": 0.16,
+      "warm_cpu_ms": 0.1606,
+      "artifact_kb": 1.8,
+      "browser_wasm_mb": 0.0,
+      "roc_auc_ci95": [
+        0.69822,
+        0.73067
+      ],
+      "pr_auc_ci95": [
+        0.46077,
+        0.51682
+      ],
+      "brier_ci95": [
+        0.16725,
+        0.18877
+      ],
+      "ece_ci95": [
+        0.0116,
+        0.02742
+      ]
+    },
+    {
+      "model": "Logistic Regression (L2)",
+      "features": "Browser-50 (Zero WASM)",
+      "cv_scheme": "5-Fold Nested Leak-Free GroupKFold",
+      "roc_auc": 0.73224,
+      "pr_auc": 0.50979,
+      "brier_score": 0.17393,
+      "ece_10bin": 0.01172,
+      "precision_05": 0.591,
+      "recall_05": 0.2754,
+      "f1_05": 0.3758,
+      "train_sec": 0.22,
+      "warm_cpu_ms": 0.1472,
+      "artifact_kb": 2.5,
+      "browser_wasm_mb": 0.0,
+      "roc_auc_ci95": [
+        0.71814,
+        0.74591
+      ],
+      "pr_auc_ci95": [
+        0.48635,
+        0.53565
+      ],
+      "brier_ci95": [
+        0.16329,
+        0.18472
+      ],
+      "ece_ci95": [
+        0.01016,
+        0.02721
+      ]
+    },
+    {
+      "model": "Logistic Regression (L2, Leak-Free 75)",
+      "features": "Multimodal (75, Fold SVD)",
+      "cv_scheme": "5-Fold Nested Leak-Free GroupKFold",
+      "roc_auc": 0.73129,
+      "pr_auc": 0.50999,
+      "brier_score": 0.17414,
+      "ece_10bin": 0.01302,
+      "precision_05": 0.5714,
+      "recall_05": 0.2871,
+      "f1_05": 0.3822,
+      "train_sec": 5.82,
+      "warm_cpu_ms": 0.21,
+      "artifact_kb": 3.5,
+      "browser_wasm_mb": 0.0,
+      "roc_auc_ci95": [
+        0.7164,
+        0.74636
+      ],
+      "pr_auc_ci95": [
+        0.47995,
+        0.53943
+      ],
+      "brier_ci95": [
+        0.16494,
+        0.18381
+      ],
+      "ece_ci95": [
+        0.01072,
+        0.02939
+      ]
+    },
+    {
+      "model": "Random Forest (depth=10)",
+      "features": "Browser-50 (160 trees)",
+      "cv_scheme": "5-Fold Nested Leak-Free GroupKFold",
+      "roc_auc": 0.74672,
+      "pr_auc": 0.52447,
+      "brier_score": 0.17147,
+      "ece_10bin": 0.03619,
+      "precision_05": 0.6304,
+      "recall_05": 0.2016,
+      "f1_05": 0.3055,
+      "train_sec": 6.57,
+      "warm_cpu_ms": 15.4082,
+      "artifact_kb": 7449.1,
+      "browser_wasm_mb": 0.0,
+      "roc_auc_ci95": [
+        0.73315,
+        0.75943
+      ],
+      "pr_auc_ci95": [
+        0.49702,
+        0.55085
+      ],
+      "brier_ci95": [
+        0.16192,
+        0.18128
+      ],
+      "ece_ci95": [
+        0.02727,
+        0.04665
+      ]
+    },
+    {
+      "model": "LightGBM (Tabular 25 + Nested Iso)",
+      "features": "Tabular (25)",
+      "cv_scheme": "5-Fold Nested Leak-Free GroupKFold",
+      "roc_auc": 0.75616,
+      "pr_auc": 0.53504,
+      "brier_score": 0.16757,
+      "ece_10bin": 0.00762,
+      "precision_05": 0.6145,
+      "recall_05": 0.3095,
+      "f1_05": 0.4117,
+      "train_sec": 6.06,
+      "warm_cpu_ms": 0.5822,
+      "artifact_kb": 312.0,
+      "browser_wasm_mb": 0.0,
+      "roc_auc_ci95": [
+        0.7416,
+        0.77096
+      ],
+      "pr_auc_ci95": [
+        0.50794,
+        0.56456
+      ],
+      "brier_ci95": [
+        0.15681,
+        0.17782
+      ],
+      "ece_ci95": [
+        0.00682,
+        0.02198
+      ]
+    },
+    {
+      "model": "LightGBM Browser-50 (Raw Nested)",
+      "features": "Browser-50 (Zero WASM)",
+      "cv_scheme": "5-Fold Nested Leak-Free GroupKFold",
+      "roc_auc": 0.76419,
+      "pr_auc": 0.55056,
+      "brier_score": 0.16529,
+      "ece_10bin": 0.01331,
+      "precision_05": 0.6128,
+      "recall_05": 0.3281,
+      "f1_05": 0.4274,
+      "train_sec": 9.29,
+      "warm_cpu_ms": 0.6338,
+      "artifact_kb": 313.3,
+      "browser_wasm_mb": 0.0,
+      "roc_auc_ci95": [
+        0.74972,
+        0.77791
+      ],
+      "pr_auc_ci95": [
+        0.5241,
+        0.57877
+      ],
+      "brier_ci95": [
+        0.15501,
+        0.17561
+      ],
+      "ece_ci95": [
+        0.00972,
+        0.02538
+      ]
+    },
+    {
+      "model": "LightGBM Browser-50 + Nested Isotonic",
+      "features": "Browser-50 (Zero WASM)",
+      "cv_scheme": "5-Fold Nested Leak-Free GroupKFold",
+      "roc_auc": 0.76308,
+      "pr_auc": 0.54497,
+      "brier_score": 0.1655,
+      "ece_10bin": 0.00544,
+      "precision_05": 0.6171,
+      "recall_05": 0.319,
+      "f1_05": 0.4206,
+      "train_sec": 13.42,
+      "warm_cpu_ms": 0.6338,
+      "artifact_kb": 313.3,
+      "browser_wasm_mb": 0.0,
+      "roc_auc_ci95": [
+        0.74869,
+        0.77686
+      ],
+      "pr_auc_ci95": [
+        0.51817,
+        0.5742
+      ],
+      "brier_ci95": [
+        0.1553,
+        0.17582
+      ],
+      "ece_ci95": [
+        0.00641,
+        0.02298
+      ]
+    },
+    {
+      "model": "LightGBM Multimodal-75 (Leak-Free Nested + Iso)",
+      "features": "Multimodal (75, Fold SVD)",
+      "cv_scheme": "5-Fold Nested Leak-Free GroupKFold",
+      "roc_auc": 0.75652,
+      "pr_auc": 0.53408,
+      "brier_score": 0.1677,
+      "ece_10bin": 0.0078,
+      "precision_05": 0.6133,
+      "recall_05": 0.3283,
+      "f1_05": 0.4277,
+      "train_sec": 31.07,
+      "warm_cpu_ms": 0.72,
+      "artifact_kb": 900.0,
+      "browser_wasm_mb": 0.0,
+      "roc_auc_ci95": [
+        0.74254,
+        0.77067
+      ],
+      "pr_auc_ci95": [
+        0.50234,
+        0.56694
+      ],
+      "brier_ci95": [
+        0.159,
+        0.17694
+      ],
+      "ece_ci95": [
+        0.00769,
+        0.02632
+      ]
+    },
+    {
+      "model": "XGBoost Classifier",
+      "features": "Browser-50",
+      "cv_scheme": "5-Fold Nested Leak-Free GroupKFold",
+      "roc_auc": 0.76402,
+      "pr_auc": 0.54667,
+      "brier_score": 0.16553,
+      "ece_10bin": 0.00681,
+      "precision_05": 0.6158,
+      "recall_05": 0.3364,
+      "f1_05": 0.4351,
+      "train_sec": 1.74,
+      "warm_cpu_ms": 0.3912,
+      "artifact_kb": 555.6,
+      "browser_wasm_mb": 0.0,
+      "roc_auc_ci95": [
+        0.74993,
+        0.77726
+      ],
+      "pr_auc_ci95": [
+        0.52169,
+        0.57452
+      ],
+      "brier_ci95": [
+        0.15488,
+        0.17596
+      ],
+      "ece_ci95": [
+        0.00731,
+        0.02403
+      ]
+    },
+    {
+      "model": "CatBoost Browser-50 + Nested Isotonic (ONNX)",
+      "features": "Browser-50 (Requires 29.5MB WASM in Browser)",
+      "cv_scheme": "5-Fold Nested Leak-Free GroupKFold",
+      "roc_auc": 0.76422,
+      "pr_auc": 0.54655,
+      "brier_score": 0.16524,
+      "ece_10bin": 0.00494,
+      "precision_05": 0.6165,
+      "recall_05": 0.3355,
+      "f1_05": 0.4345,
+      "train_sec": 12.18,
+      "warm_cpu_ms": 0.25,
+      "artifact_kb": 520.0,
+      "browser_wasm_mb": 29.52,
+      "roc_auc_ci95": [
+        0.75069,
+        0.77739
+      ],
+      "pr_auc_ci95": [
+        0.52083,
+        0.57256
+      ],
+      "brier_ci95": [
+        0.15492,
+        0.17543
+      ],
+      "ece_ci95": [
+        0.00625,
+        0.02332
+      ]
+    },
+    {
+      "model": "CatBoost Multimodal-75 + Nested Isotonic (ONNX)",
+      "features": "Multimodal (75, Fold SVD)",
+      "cv_scheme": "5-Fold Nested Leak-Free GroupKFold",
+      "roc_auc": 0.759,
+      "pr_auc": 0.54302,
+      "brier_score": 0.16649,
+      "ece_10bin": 0.00591,
+      "precision_05": 0.6062,
+      "recall_05": 0.3495,
+      "f1_05": 0.4434,
+      "train_sec": 49.41,
+      "warm_cpu_ms": 0.3,
+      "artifact_kb": 2089.6,
+      "browser_wasm_mb": 29.52,
+      "roc_auc_ci95": [
+        0.74569,
+        0.77226
+      ],
+      "pr_auc_ci95": [
+        0.51318,
+        0.57057
+      ],
+      "brier_ci95": [
+        0.15711,
+        0.1767
+      ],
+      "ece_ci95": [
+        0.0069,
+        0.02456
+      ]
+    }
+  ],
+  "v1_before_comparison": [
+    {
+      "model": "Majority Prior Baseline",
+      "features": "None (0)",
+      "cv_scheme": "5-Fold Duplicate-Aware GroupKFold",
+      "roc_auc": 0.47889,
+      "pr_auc": 0.26932,
+      "brier_score": 0.2017,
+      "ece_10bin": 0.0,
+      "precision_05": 0.0,
+      "recall_05": 0.0,
+      "f1_05": 0.0,
+      "train_sec": 0.0,
+      "warm_cpu_ms": 0.005,
+      "artifact_kb": 0.2
+    },
+    {
+      "model": "Logistic Regression (L2)",
+      "features": "Tabular (25)",
+      "cv_scheme": "5-Fold Duplicate-Aware GroupKFold",
+      "roc_auc": 0.71447,
+      "pr_auc": 0.48572,
+      "brier_score": 0.17809,
+      "ece_10bin": 0.0172,
+      "precision_05": 0.5759,
+      "recall_05": 0.2213,
+      "f1_05": 0.3198,
+      "train_sec": 0.13,
+      "warm_cpu_ms": 0.1661,
+      "artifact_kb": 1.8
+    },
+    {
+      "model": "Logistic Regression (L2)",
+      "features": "Deployable Multimodal (75)",
+      "cv_scheme": "5-Fold Duplicate-Aware GroupKFold",
+      "roc_auc": 0.72215,
+      "pr_auc": 0.49832,
+      "brier_score": 0.17644,
+      "ece_10bin": 0.01356,
+      "precision_05": 0.5774,
+      "recall_05": 0.2728,
+      "f1_05": 0.3706,
+      "train_sec": 0.31,
+      "warm_cpu_ms": 0.1749,
+      "artifact_kb": 3.2
+    },
+    {
+      "model": "Decision Tree (depth=5)",
+      "features": "Deployable Multimodal (75)",
+      "cv_scheme": "5-Fold Duplicate-Aware GroupKFold",
+      "roc_auc": 0.69827,
+      "pr_auc": 0.4558,
+      "brier_score": 0.1825,
+      "ece_10bin": 0.02317,
+      "precision_05": 0.5219,
+      "recall_05": 0.2873,
+      "f1_05": 0.3706,
+      "train_sec": 0.8,
+      "warm_cpu_ms": 0.0508,
+      "artifact_kb": 8.6
+    },
+    {
+      "model": "LightGBM Classifier",
+      "features": "Tabular (25)",
+      "cv_scheme": "5-Fold Duplicate-Aware GroupKFold",
+      "roc_auc": 0.75144,
+      "pr_auc": 0.53182,
+      "brier_score": 0.16916,
+      "ece_10bin": 0.0153,
+      "precision_05": 0.5955,
+      "recall_05": 0.3557,
+      "f1_05": 0.4454,
+      "train_sec": 1.24,
+      "warm_cpu_ms": 0.5901,
+      "artifact_kb": 1009.2
+    },
+    {
+      "model": "LightGBM Classifier (Raw)",
+      "features": "Deployable Multimodal (75)",
+      "cv_scheme": "5-Fold Duplicate-Aware GroupKFold",
+      "roc_auc": 0.74528,
+      "pr_auc": 0.51816,
+      "brier_score": 0.17125,
+      "ece_10bin": 0.01558,
+      "precision_05": 0.584,
+      "recall_05": 0.3379,
+      "f1_05": 0.4281,
+      "train_sec": 3.11,
+      "warm_cpu_ms": 0.6179,
+      "artifact_kb": 1090.2
+    },
+    {
+      "model": "XGBoost Classifier",
+      "features": "Deployable Multimodal (75)",
+      "cv_scheme": "5-Fold Duplicate-Aware GroupKFold",
+      "roc_auc": 0.74722,
+      "pr_auc": 0.52529,
+      "brier_score": 0.17031,
+      "ece_10bin": 0.01289,
+      "precision_05": 0.5892,
+      "recall_05": 0.329,
+      "f1_05": 0.4223,
+      "train_sec": 4.58,
+      "warm_cpu_ms": 0.463,
+      "artifact_kb": 796.7
+    },
+    {
+      "model": "CatBoost (Brier Regressor -> ONNX)",
+      "features": "Deployable Multimodal (75)",
+      "cv_scheme": "5-Fold Duplicate-Aware GroupKFold",
+      "roc_auc": 0.7498,
+      "pr_auc": 0.52829,
+      "brier_score": 0.16992,
+      "ece_10bin": 0.01813,
+      "precision_05": 0.5957,
+      "recall_05": 0.3181,
+      "f1_05": 0.4147,
+      "train_sec": 11.28,
+      "warm_cpu_ms": 0.45,
+      "artifact_kb": 380.0
+    },
+    {
+      "model": "CatBoost + OOF Isotonic Calibrated",
+      "features": "Deployable Multimodal (75)",
+      "cv_scheme": "5-Fold Duplicate-Aware GroupKFold",
+      "roc_auc": 0.74614,
+      "pr_auc": 0.51461,
+      "brier_score": 0.1704,
+      "ece_10bin": 0.00868,
+      "precision_05": 0.578,
+      "recall_05": 0.3012,
+      "f1_05": 0.396,
+      "train_sec": 11.29,
+      "warm_cpu_ms": 0.48,
+      "artifact_kb": 382.0
+    },
+    {
+      "model": "Calibrated Ensemble (CB+LGB+LR)",
+      "features": "Deployable Multimodal (75)",
+      "cv_scheme": "5-Fold Duplicate-Aware GroupKFold",
+      "roc_auc": 0.74962,
+      "pr_auc": 0.51967,
+      "brier_score": 0.16938,
+      "ece_10bin": 0.0092,
+      "precision_05": 0.5785,
+      "recall_05": 0.3162,
+      "f1_05": 0.4089,
+      "train_sec": 0.0,
+      "warm_cpu_ms": 1.25,
+      "artifact_kb": 1500.0
+    }
+  ],
+  "inference_benchmarks": [
+    {
+      "runtime": "LightGBM Browser-50 Python CPU (Primary Server)",
+      "artifact": "lightgbm_browser50.joblib",
+      "size_kb": 314.3,
+      "gzip_kb": null,
+      "wasm_download_mb": 0.0,
+      "cold_ms": 0.747,
+      "warm_ms": 0.5111,
+      "max_parity_diff_vs_ref": 0.0
+    },
+    {
+      "runtime": "Pure JS LightGBM Tree JSON (Primary Browser Edge)",
+      "artifact": "rescue_risk_browser_lgbm.json",
+      "size_kb": 112.1,
+      "gzip_kb": 27.3,
+      "wasm_download_mb": 0.0,
+      "cold_ms": 1.0294,
+      "warm_ms": 0.8384,
+      "max_parity_diff_vs_ref": 4.5e-07
+    },
+    {
+      "runtime": "ONNX Runtime CPU (CatBoost Browser-50 ONNX)",
+      "artifact": "rescue_risk_browser50_catboost.onnx",
+      "size_kb": 696.2,
+      "gzip_kb": null,
+      "wasm_download_mb": 29.52,
+      "cold_ms": 2.3078,
+      "warm_ms": 0.3519,
+      "max_parity_diff_vs_ref": 1.2e-07
+    },
+    {
+      "runtime": "CatBoost Native CPU (Browser-50)",
+      "artifact": "catboost_browser50.joblib",
+      "size_kb": 183.6,
+      "gzip_kb": null,
+      "wasm_download_mb": 0.0,
+      "cold_ms": 3.0866,
+      "warm_ms": 0.7333,
+      "max_parity_diff_vs_ref": 0.0
+    },
+    {
+      "runtime": "Logistic Regression JSON Fallback (LR-50)",
+      "artifact": "rescue_risk_lr50_fallback.json",
+      "size_kb": 1.5,
+      "gzip_kb": 0.8,
+      "wasm_download_mb": 0.0,
+      "cold_ms": 0.5007,
+      "warm_ms": 0.1651,
+      "max_parity_diff_vs_ref": 5e-08
+    }
+  ],
+  "subgroup_metrics": [
+    {
+      "dimension": "Species",
+      "subgroup": "Dog",
+      "n": 8132,
+      "pos_rate_pct": 29.69,
+      "roc_auc": 0.7705,
+      "pr_auc": 0.5702,
+      "brier": 0.1683,
+      "ece": 0.0063
+    },
+    {
+      "dimension": "Species",
+      "subgroup": "Cat",
+      "n": 6861,
+      "pos_rate_pct": 25.99,
+      "roc_auc": 0.7512,
+      "pr_auc": 0.5065,
+      "brier": 0.1622,
+      "ece": 0.00518
+    },
+    {
+      "dimension": "AgeGroup",
+      "subgroup": "0-3m (Baby)",
+      "n": 7952,
+      "pos_rate_pct": 18.46,
+      "roc_auc": 0.7269,
+      "pr_auc": 0.3936,
+      "brier": 0.1333,
+      "ece": 0.00531
+    },
+    {
+      "dimension": "AgeGroup",
+      "subgroup": "4-12m (Young)",
+      "n": 4259,
+      "pos_rate_pct": 38.08,
+      "roc_auc": 0.7119,
+      "pr_auc": 0.5805,
+      "brier": 0.2056,
+      "ece": 0.0052
+    },
+    {
+      "dimension": "AgeGroup",
+      "subgroup": "13-36m (Adult)",
+      "n": 1824,
+      "pos_rate_pct": 42.82,
+      "roc_auc": 0.7443,
+      "pr_auc": 0.6454,
+      "brier": 0.2017,
+      "ece": 0.0213
+    },
+    {
+      "dimension": "AgeGroup",
+      "subgroup": ">36m (Senior)",
+      "n": 958,
+      "pos_rate_pct": 34.03,
+      "roc_auc": 0.7486,
+      "pr_auc": 0.5995,
+      "brier": 0.1858,
+      "ece": 0.00865
+    },
+    {
+      "dimension": "Region",
+      "subgroup": "Klang Valley (Selangor+KL)",
+      "n": 12559,
+      "pos_rate_pct": 26.63,
+      "roc_auc": 0.7629,
+      "pr_auc": 0.5323,
+      "brier": 0.1611,
+      "ece": 0.0069
+    },
+    {
+      "dimension": "Region",
+      "subgroup": "Other Malaysian States",
+      "n": 2434,
+      "pos_rate_pct": 35.05,
+      "roc_auc": 0.7519,
+      "pr_auc": 0.595,
+      "brier": 0.1882,
+      "ece": 0.02544
+    }
+  ],
+  "missing_input_ablation": [
+    {
+      "condition": "Complete Held-Out Fold 4",
+      "n": 2998,
+      "roc_auc": 0.7458,
+      "brier": 0.1756
+    },
+    {
+      "condition": "Missing All Photo / CV Features",
+      "n": 2998,
+      "roc_auc": 0.7111,
+      "brier": 0.2724
+    },
+    {
+      "condition": "Missing Description / NLP Features",
+      "n": 2998,
+      "roc_auc": 0.7422,
+      "brier": 0.1829
+    },
+    {
+      "condition": "Medical Statuses All 'Not Sure' (3)",
+      "n": 2998,
+      "roc_auc": 0.732,
+      "brier": 0.1807
+    }
+  ],
+  "top_features": [
+    {
+      "feature": "Breed1",
+      "importance": 193
+    },
+    {
+      "feature": "Age",
+      "importance": 178
+    },
+    {
+      "feature": "desc_upper_ratio",
+      "importance": 159
+    },
+    {
+      "feature": "mean_height",
+      "importance": 137
+    },
+    {
+      "feature": "desc_avg_word_len",
+      "importance": 113
+    },
+    {
+      "feature": "Quantity",
+      "importance": 108
+    },
+    {
+      "feature": "PhotoAmt",
+      "importance": 106
+    },
+    {
+      "feature": "State",
+      "importance": 95
+    },
+    {
+      "feature": "desc_char_len",
+      "importance": 93
+    },
+    {
+      "feature": "Sterilized",
+      "importance": 90
+    },
+    {
+      "feature": "laplacian_var",
+      "importance": 83
+    },
+    {
+      "feature": "prim_aspect_ratio",
+      "importance": 77
+    },
+    {
+      "feature": "flesch_proxy",
+      "importance": 76
+    },
+    {
+      "feature": "mean_width",
+      "importance": 75
+    },
+    {
+      "feature": "Breed2",
+      "importance": 73
+    },
+    {
+      "feature": "desc_sent_cnt",
+      "importance": 69
+    },
+    {
+      "feature": "contrast_std",
+      "importance": 64
+    },
+    {
+      "feature": "brightness_mean",
+      "importance": 63
+    }
+  ],
+  "confusion_matrix_045": [
+    [
+      9217,
+      1579
+    ],
+    [
+      2156,
+      2041
+    ]
+  ],
+  "duplicate_aware_groups": 5579
+}

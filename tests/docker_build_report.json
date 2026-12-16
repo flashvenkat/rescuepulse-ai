@@ -1,0 +1,18 @@
+{
+  "docker_server_version": "29.9.3",
+  "image_tag": "rescuepulse-ai:v2",
+  "image_size_mb": 936.81,
+  "health_status": {
+    "status": "ok",
+    "app": "RescuePulse AI",
+    "demo_mode": true,
+    "allow_real_payments": false,
+    "ml_loaded": true
+  },
+  "html_title_ok": true,
+  "browser_lgbm_model_bytes": 114828,
+  "risk_assess_prob": 0.6932,
+  "risk_assess_runtime": null,
+  "risk_server_ms": 8.68,
+  "prod_weak_secret_exit_code": 1
+}

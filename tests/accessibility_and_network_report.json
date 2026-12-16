@@ -1,0 +1,162 @@
+{
+  "network_transfers": {
+    "desktop_broadband": {
+      "landing_load_ms": 628.3,
+      "landing_total_transfer_kb": 498.88,
+      "landing_ml_or_wasm_kb": 0.0,
+      "risk_ai_nav_plus_infer_ms": 667.3,
+      "risk_ai_incremental_transfer_kb": 41.5,
+      "risk_ai_model_transfer_kb": 27.97
+    },
+    "low_end_mobile_3g": {
+      "landing_load_ms": 6254.4,
+      "landing_total_transfer_kb": 498.88,
+      "landing_ml_or_wasm_kb": 0.0,
+      "risk_ai_nav_plus_infer_ms": 1817.9,
+      "risk_ai_incremental_transfer_kb": 41.5,
+      "risk_ai_model_transfer_kb": 27.97
+    }
+  },
+  "total_axe_violations": 0,
+  "route_audits": [
+    {
+      "route": "/",
+      "broken_imgs": [],
+      "h1_count": 1,
+      "has_demo_banner": true,
+      "first_tab_focus_tag": "A",
+      "axe_passes": 16,
+      "axe_violations": []
+    },
+    {
+      "route": "/discover",
+      "broken_imgs": [],
+      "h1_count": 1,
+      "has_demo_banner": true,
+      "first_tab_focus_tag": "A",
+      "axe_passes": 21,
+      "axe_violations": []
+    },
+    {
+      "route": "/pets/pet_demo_tuah",
+      "broken_imgs": [],
+      "h1_count": 1,
+      "has_demo_banner": true,
+      "first_tab_focus_tag": "A",
+      "axe_passes": 18,
+      "axe_violations": []
+    },
+    {
+      "route": "/adopt-or-sponsor/pet_demo_tuah",
+      "broken_imgs": [],
+      "h1_count": 1,
+      "has_demo_banner": true,
+      "first_tab_focus_tag": "A",
+      "axe_passes": 17,
+      "axe_violations": []
+    },
+    {
+      "route": "/sponsor/checkout/cmp_tuah",
+      "broken_imgs": [],
+      "h1_count": 1,
+      "has_demo_banner": true,
+      "first_tab_focus_tag": "A",
+      "axe_passes": 16,
+      "axe_violations": []
+    },
+    {
+      "route": "/supporter",
+      "broken_imgs": [],
+      "h1_count": 1,
+      "has_demo_banner": true,
+      "first_tab_focus_tag": "A",
+      "axe_passes": 16,
+      "axe_violations": []
+    },
+    {
+      "route": "/rescuer",
+      "broken_imgs": [],
+      "h1_count": 1,
+      "has_demo_banner": true,
+      "first_tab_focus_tag": "A",
+      "axe_passes": 19,
+      "axe_violations": []
+    },
+    {
+      "route": "/builder",
+      "broken_imgs": [],
+      "h1_count": 1,
+      "has_demo_banner": true,
+      "first_tab_focus_tag": "A",
+      "axe_passes": 16,
+      "axe_violations": []
+    },
+    {
+      "route": "/risk-ai",
+      "broken_imgs": [],
+      "h1_count": 1,
+      "has_demo_banner": true,
+      "first_tab_focus_tag": "A",
+      "axe_passes": 20,
+      "axe_violations": []
+    },
+    {
+      "route": "/ledger",
+      "broken_imgs": [],
+      "h1_count": 1,
+      "has_demo_banner": true,
+      "first_tab_focus_tag": "A",
+      "axe_passes": 18,
+      "axe_violations": []
+    },
+    {
+      "route": "/sponsor-portal",
+      "broken_imgs": [],
+      "h1_count": 1,
+      "has_demo_banner": true,
+      "first_tab_focus_tag": "A",
+      "axe_passes": 16,
+      "axe_violations": []
+    },
+    {
+      "route": "/transparency",
+      "broken_imgs": [],
+      "h1_count": 1,
+      "has_demo_banner": true,
+      "first_tab_focus_tag": "A",
+      "axe_passes": 16,
+      "axe_violations": []
+    },
+    {
+      "route": "/calculator",
+      "broken_imgs": [],
+      "h1_count": 1,
+      "has_demo_banner": true,
+      "first_tab_focus_tag": "A",
+      "axe_passes": 19,
+      "axe_violations": []
+    },
+    {
+      "route": "/privacy-security",
+      "broken_imgs": [],
+      "h1_count": 1,
+      "has_demo_banner": true,
+      "first_tab_focus_tag": "A",
+      "axe_passes": 19,
+      "axe_violations": []
+    },
+    {
+      "route": "/demo",
+      "broken_imgs": [],
+      "h1_count": 1,
+      "has_demo_banner": true,
+      "first_tab_focus_tag": "A",
+      "axe_passes": 19,
+      "axe_violations": []
+    }
+  ],
+  "live_walkthrough_video": {
+    "mp4_path": "C:\\Users\\mrush\\Downloads\\RescuePulse_AI\\submission\\demo\\RescuePulse_AI_Demo_Walkthrough.mp4",
+    "size_kb": 1350.0
+  }
+}
