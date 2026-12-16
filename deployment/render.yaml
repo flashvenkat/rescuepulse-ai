@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: rescuepulse-ai
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./deployment/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DEMO_MODE
+        value: "true"
+      - key: ALLOW_PUBLIC_DEMO_SHOWCASE
+        value: "true"
+      - key: ALLOW_REAL_PAYMENTS
+        value: "false"
+      - key: RESCUEPULSE_DB_PATH
+        value: /tmp/rescuepulse_demo.db
+      - key: PORT
+        value: "8000"
+      - key: AUTH_SECRET_KEY
+        generateValue: true

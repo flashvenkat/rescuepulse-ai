@@ -19,18 +19,18 @@
   ],
   "edge_runtime_observed": "Pure JS LightGBM Browser-50 + Isotonic",
   "timings_ms": {
-    "/": 1113.1,
-    "/discover": 1349.2,
-    "/pets/pet_demo_tuah": 1319.3,
-    "/adopt-or-sponsor/pet_demo_tuah": 1314.5,
-    "/risk-ai": 1056.9,
-    "/supporter": 1325.2,
-    "/ledger": 1314.4,
-    "/transparency": 1318.1,
-    "/calculator": 1053.6,
-    "/privacy-security": 1039.1,
-    "/rescuer": 1306.6,
-    "/sponsor-portal": 1315.4
+    "/": 1271.2,
+    "/discover": 1431.5,
+    "/pets/pet_demo_tuah": 1378.2,
+    "/adopt-or-sponsor/pet_demo_tuah": 1332.4,
+    "/risk-ai": 1026.3,
+    "/supporter": 1362.2,
+    "/ledger": 1315.1,
+    "/transparency": 1320.4,
+    "/calculator": 1019.0,
+    "/privacy-security": 1075.5,
+    "/rescuer": 1317.1,
+    "/sponsor-portal": 1307.4
   },
-  "risk_ai_excerpt": "RescueRisk AI \u2014 Fresh-Input Assessment & Edge Parity\n\nRuns both Server LightGBM Browser-50 CPU and Browser Pure-JS LightGBM Tree Runtime on the exact same 50 features (zero SVD zeroing, bit-exact parity).\n\nPet Name\nSpecies\nDog\nCat\nAge (Months)\nBreed Type\nMixed Breed Dog (307)\nDomestic Short Hair Cat (266)\nPoodle (179)\nPersian Cat (285)\nVaccinated\nYes\nNo\nNot Sure\nSterilized\nYes\nNo\nNot Sure\nHealth\nHealthy\nMinor Injury\nSerious Injury\nState\nSelangor\nKuala Lumpur\nPulau Pinang\nJohor\nPerak\nNegeri Sembilan\nMelaka\nKedah\nPahang\nTerengganu\nSabah\nSarawak\nKelantan\nLabuan\nPerlis\nPhoto Count\nOptional Photo File\nProfile Description\nEvaluate Prolonged-Stay Risk\nCALIBRATED PROLONGED-STAY RISK (>100D)\n66.6%\nUncertainty Band: 55.6% \u2013 77.6%\nHigh Priority (67% stay-risk)\nServer Runtime\nLightGBM Browser-50 + Isotonic (CPU)\nLatency: 18.133 ms | Prob: 0.6659\nBrowser Edge Runtime\nPure JS LightGBM Browser-50 + Isotonic\nCold: 39.6 ms \u00b7 Warm: 0.1 ms \u00b7 Prob: 0.6659\nServer/Browser Delta: 0.0000 (112.1 KB JSON (~27.3 KB gzip), 0.00 MB WASM, lazy-loaded only on /risk-ai)\nMissing-Data & Calibration Warnings\nPrimary photo appears underexposed/dark; consider PawStudio brightness boost.\nPrimary photo sharpness is low "
+  "risk_ai_excerpt": "RescueRisk AI \u2014 Fresh-Input Assessment & Edge Parity\n\nRuns both Server LightGBM Browser-50 CPU and Browser Pure-JS LightGBM Tree Runtime on the exact same 50 features (zero SVD zeroing, bit-exact parity).\n\nPet Name\nSpecies\nDog\nCat\nAge (Months)\nBreed Type\nMixed Breed Dog (307)\nDomestic Short Hair Cat (266)\nPoodle (179)\nPersian Cat (285)\nVaccinated\nYes\nNo\nNot Sure\nSterilized\nYes\nNo\nNot Sure\nHealth\nHealthy\nMinor Injury\nSerious Injury\nState\nSelangor\nKuala Lumpur\nPulau Pinang\nJohor\nPerak\nNegeri Sembilan\nMelaka\nKedah\nPahang\nTerengganu\nSabah\nSarawak\nKelantan\nLabuan\nPerlis\nPhoto Count\nOptional Photo File\nProfile Description\nEvaluate Prolonged-Stay Risk\nCALIBRATED PROLONGED-STAY RISK (>100D)\n66.6%\nUncertainty Band: 55.6% \u2013 77.6%\nHigh Priority (67% stay-risk)\nServer Runtime\nLightGBM Browser-50 + Isotonic (CPU)\nLatency: 45.894 ms | Prob: 0.6659\nBrowser Edge Runtime\nPure JS LightGBM Browser-50 + Isotonic\nCold: 47.8 ms \u00b7 Warm: 0.7 ms \u00b7 Prob: 0.6659\nServer/Browser Delta: 0.0000 (112.1 KB JSON (~27.3 KB gzip), 0.00 MB WASM, lazy-loaded only on /risk-ai)\nMissing-Data & Calibration Warnings\nPrimary photo appears underexposed/dark; consider PawStudio brightness boost.\nPrimary photo sharpness is low "
 }

@@ -1,6 +1,6 @@
 {
   "clean_checkout_status": "PASSED",
-  "prepare_npm_ci_vite_sec": 11.88,
+  "prepare_npm_ci_vite_sec": 14.96,
   "frontend_models_synced": true,
   "fresh_inference_verified": true,
   "docker_daemon_available": false,
